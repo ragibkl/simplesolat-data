@@ -69,6 +69,25 @@ def check_collisions(country_files):
     return len(all_codes), collisions
 
 
+# Zones whose next month may be missing on purpose or for a known, tracked
+# reason: reported as WARN, so the fetch jobs still save everything else.
+# Remove an entry once it's resolved.
+KNOWN_GAPS_NEXT_MONTH = {
+    # Selangor's JAKIM zones end with 2026: from 2027 the state publishes per
+    # district (MFSGR01-09). JAKIM may still fill them; then they're used.
+    "MY/SGR01": "Selangor moves to district zones (MFSGR) in 2027",
+    "MY/SGR02": "Selangor moves to district zones (MFSGR) in 2027",
+    "MY/SGR03": "Selangor moves to district zones (MFSGR) in 2027",
+    # Brunei's 2027 Taqwim isn't published yet (imported by hand).
+    "BN/BRN01": "KHEU 2027 Taqwim not published yet",
+    "BN/BRN02": "KHEU 2027 Taqwim not published yet",
+    "BN/BRN03": "KHEU 2027 Taqwim not published yet",
+    "BN/BRN04": "KHEU 2027 Taqwim not published yet",
+    # Diyanet still serves only 2026 for Marmaraereglisi.
+    "TR/TR9875": "Diyanet has no 2027 for Marmaraereglisi yet",
+}
+
+
 def check_next_month(country_files, countries_filter):
     """Check that next month's data exists for all zones."""
     today = datetime.now()
@@ -431,6 +450,10 @@ def main():
 
     # 2. Next month
     nm_year, nm_month, nm_ok, nm_missing = check_next_month(country_files, countries_filter)
+    known = [m for m in nm_missing if m.rsplit("/", 1)[0] in KNOWN_GAPS_NEXT_MONTH]
+    nm_missing = [m for m in nm_missing if m not in known]
+    for m in known:
+        print(f"WARN  Next month: {m} missing ({KNOWN_GAPS_NEXT_MONTH[m.rsplit('/', 1)[0]]})")
     if nm_missing:
         print(f"FAIL  Next month ({nm_year}-{nm_month}): {len(nm_missing)} zones missing")
         for m in nm_missing[:5]:
