@@ -1,0 +1,9 @@
+# MUIS yearly prayer timetable PDFs, from https://www.muis.gov.sg/resources/islamic-calendar/
+# Used only for months data.gov.sg (the usual source, scripts/fetch_muis.py)
+# hasn't published yet; those months are listed in sources/provisional.json
+# and fetch_muis.py replaces them once data.gov.sg has them.
+# The 2026 PDF matched data.gov.sg on 2,189 of 2,190 times (the other was a
+# data.gov.sg typo: 1 Apr 2026 Zohor 13:19 between 13:10s; the PDF had 13:10).
+pdfs:
+  - year: "2027"
+    url: https://isomer-user-content.by.gov.sg/48/01b5692f-0f2c-44cb-b2bb-dbae0d4c4583/Prayer%20Timetable%202027.pdf

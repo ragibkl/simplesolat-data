@@ -184,6 +184,7 @@ Maps geojson shape property to zone code and state. Derived from zone files via 
 | MY (Sabah, months JAKIM hasn't published) | [Pejabat Mufti Negeri Sabah](https://mufti.sabah.gov.my/takwim-cerapan/) | PDF (yearly poster) | Manual (`fetch_muftisabah.py`), replaced by JAKIM's |
 | MY (Selangor districts, `MFSGR01`–`09`) | [Jabatan Mufti Negeri Selangor](https://www.muftiselangor.gov.my/takwim-solat/) | PDF | Manual, yearly (`fetch_muftiselangor.py`) |
 | SG | [data.gov.sg](https://data.gov.sg) | API | CI monthly (27th/28th) |
+| SG (months data.gov.sg hasn't published) | [MUIS prayer timetable PDF](https://www.muis.gov.sg/resources/islamic-calendar/) | PDF | Manual (`fetch_muis_pdf.py`), replaced by data.gov.sg's |
 | ID | [EQuran.id](https://equran.id) | API | CI monthly (27th/28th) |
 | BN | [KHEU Taqwim PDF](https://www.mora.gov.bn) | PDF | Manual, yearly |
 | LK | [ACJU PDFs](https://www.acju.lk/prayer-times/) | PDF (perpetual table) | Offline, `fetch_acju.py <year>` |
@@ -264,7 +265,7 @@ playwright install chromium  # needed for Turkey, Albania, and UAE fetch scripts
 
 The scripts and the way the data is put together are under the [MIT License](LICENSE). The data itself comes from the sources listed in [Data sources](#data-sources) and keeps their terms: prayer times belong to the authorities that publish them.
 
-Singapore: contains information from Muslim Prayer Timetable (consolidated) accessed from [data.gov.sg](https://data.gov.sg/datasets/d_a6a206cba471fe04b62dd886ef5eaf22/view), which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence).
+Singapore: contains information from Muslim Prayer Timetable (consolidated) accessed from [data.gov.sg](https://data.gov.sg/datasets/d_a6a206cba471fe04b62dd886ef5eaf22/view), which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Until data.gov.sg publishes a year, its months come from MUIS's own yearly prayer timetable PDF on [muis.gov.sg](https://www.muis.gov.sg/resources/islamic-calendar/) (`scripts/fetch_muis_pdf.py`; marked `"provisional": true` and replaced automatically). MUIS's 2026 PDF matched data.gov.sg on 2,189 of 2,190 times; the other was a data.gov.sg typo.
 
 Malaysia's map (`MY-osm-geojson-*`, from 2026-11-09) is built from OpenStreetMap districts by `scripts/build_my_map.py`: district boundaries © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and the built map is published under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Rompin mukims inside it come from geoBoundaries MYS ADM3 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The file carries this credit in its `attribution` field.
 
