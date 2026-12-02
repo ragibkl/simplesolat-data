@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_URL = "https://data.gov.sg/api/action/datastore_search"
 RESOURCE_ID = "d_a6a206cba471fe04b62dd886ef5eaf22"
 ZONE_CODE = "SGP01"
+PROVISIONAL = os.path.join(ROOT, "sources", "provisional.json")
 
 
 def parse_time_12h(time_str, is_pm):
@@ -66,12 +67,23 @@ def main():
     if not api_key:
         print("WARNING: MUIS_API_KEY not set, may be rate limited")
 
+    # Months filled from MUIS's PDF (scripts/fetch_muis_pdf.py) until
+    # data.gov.sg publishes them: data.gov.sg's version replaces them.
+    provisional = {}
+    if os.path.exists(PROVISIONAL):
+        with open(PROVISIONAL) as f:
+            provisional = json.load(f)
+
+    def is_final(path, year, month):
+        return (f"SG/{ZONE_CODE}/{year}-{month}" not in provisional
+                and month_complete(path, str(year), month))
+
     # Check if current year and next year are fully populated
     now = datetime.now()
     years_to_check = [now.year, now.year + 1]
     out_dir = os.path.join(ROOT, "data", "prayer-times", "SG", ZONE_CODE)
     all_complete = all(
-        month_complete(os.path.join(out_dir, f"{y}-{m:02d}.json"), str(y), f"{m:02d}")
+        is_final(os.path.join(out_dir, f"{y}-{m:02d}.json"), y, f"{m:02d}")
         for y in years_to_check
         for m in range(1, 13)
     )
@@ -98,7 +110,7 @@ def main():
         out_dir = os.path.join(ROOT, "data", "prayer-times", "SG", ZONE_CODE)
         out_path = os.path.join(out_dir, f"{year}-{month}.json")
 
-        if month_complete(out_path, year, month):
+        if is_final(out_path, year, month):
             total_skipped += 1
             continue
 
@@ -147,6 +159,12 @@ def main():
 
         total_written += 1
         print(f"  SGP01/{year}-{month}.json: {len(prayer_times)} days")
+        if provisional.pop(f"SG/{ZONE_CODE}/{year}-{month}", None):
+            print(f"  SGP01/{year}-{month}: data.gov.sg replaces the provisional month")
+
+    with open(PROVISIONAL, "w") as f:
+        json.dump(dict(sorted(provisional.items())), f, indent=2)
+        f.write("\n")
 
     print(f"\nDone: {total_written} written, {total_skipped} skipped")
 
