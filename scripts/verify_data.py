@@ -73,11 +73,6 @@ def check_collisions(country_files):
 # reason: reported as WARN, so the fetch jobs still save everything else.
 # Remove an entry once it's resolved.
 KNOWN_GAPS_NEXT_MONTH = {
-    # Selangor's JAKIM zones end with 2026: from 2027 the state publishes per
-    # district (MFSGR01-09). JAKIM may still fill them; then they're used.
-    "MY/SGR01": "Selangor moves to district zones (MFSGR) in 2027",
-    "MY/SGR02": "Selangor moves to district zones (MFSGR) in 2027",
-    "MY/SGR03": "Selangor moves to district zones (MFSGR) in 2027",
     # Brunei's 2027 Taqwim isn't published yet (imported by hand).
     "BN/BRN01": "KHEU 2027 Taqwim not published yet",
     "BN/BRN02": "KHEU 2027 Taqwim not published yet",
