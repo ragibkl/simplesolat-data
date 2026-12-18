@@ -1,6 +1,8 @@
-# Location → zone checks for Malaysia's map in the apps (countries.yaml
-# `mapping`): Selangor's districts in the Mufti Selangor district zones
-# MFSGR01-09. MY@2026-01-01.yaml checks the API's map (JAKIM's SGR01-03).
+# Location → zone checks for Malaysia (python3 scripts/verify_data.py zones MY).
+# One point in every JAKIM zone, the special zones (Zon Khas, islands, Rompin)
+# and nearby towns that must keep their normal zone. Special-zone points are
+# JAKIM's reference points (e-solat "Lampiran B") or the points Afiq Hazwan
+# (MySolat) reported; towns are town centres.
 points:
   # Johor
   - { zone: JHR01, lat: 2.4500, lng: 104.5167, note: Pulau Aur }
@@ -95,11 +97,6 @@ points:
   - { zone: SWK09, lat: 4.9611, lng: 115.4861, note: Kampung Patarikan (JAKIM reference) }
   - { zone: SWK09, lat: 4.9200, lng: 115.5300, note: Kampung Patarikan, Merapok (Afiq) }
   # Selangor, Wilayah
-  - { zone: MFSGR01, lat: 3.5636, lng: 101.6575, note: Kuala Kubu Bharu, Hulu Selangor }
-  - { zone: MFSGR04, lat: 2.9927, lng: 101.7909, note: Kajang, Hulu Langat }
-  - { zone: MFSGR05, lat: 2.6900, lng: 101.7500, note: Sepang town }
-  - { zone: MFSGR06, lat: 3.7650, lng: 100.9850, note: Sabak, Sabak Bernam }
-  - { zone: MFSGR09, lat: 2.8167, lng: 101.5000, note: Banting, Kuala Langat }
   - { zone: MFSGR03, lat: 3.0733, lng: 101.5185, note: Shah Alam }
   - { zone: MFSGR02, lat: 3.2379, lng: 101.6840, note: Batu Caves, Gombak }
   - { zone: MFSGR07, lat: 3.3400, lng: 101.2500, note: Kuala Selangor }

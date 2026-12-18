@@ -3,19 +3,21 @@ countries:
     name: Malaysia
     source: JAKIM
     geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
-    # The apps' map: Selangor's nine district zones (MFSGR01-09, Mufti
-    # Selangor), switched in December 2026. Until 1 January each district
-    # zone carries its former JAKIM zone's 2026 times.
+    # Selangor's nine district zones (MFSGR01-09), switched in December 2026
+    # ahead of 1 January 2027: until then each district zone carries its
+    # former JAKIM zone's 2026 times, so nothing changes before the new year.
     mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270101.json
     shape_property: shapeName
     # The map in force on each date, for consumers that pick by date (the API).
-    # Each entry applies from its date until the next one. The API stays on
-    # JAKIM's zones (Selangor in SGR01-03): JAKIM published 2027 for them, and
-    # API users were told the district zones were the fallback if it didn't.
+    # geojson/mapping above are what apps use. Each entry applies from its
+    # date until the next one.
     maps:
       - from: "2026-01-01"
         geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
         mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261109.json
+      - from: "2027-01-01"
+        geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
+        mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270101.json
 
   - code: SG
     name: Singapore
