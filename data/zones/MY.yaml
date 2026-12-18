@@ -541,9 +541,9 @@ zones:
       - Kuala Langat
 
   # Selangor's district timetables from 2027 (Jabatan Mufti Negeri Selangor,
-  # sources/muftiselangor). Not on the map yet: SGR01-03 stay in use until the
-  # map switches to these zones (planned for December 2026). `hidden`: not
-  # listed in zone pickers or zone pages until then.
+  # sources/muftiselangor). On the apps' map since December 2026; their 2026
+  # months are copies of the JAKIM zone each district belonged to. JAKIM still
+  # publishes SGR01-03 (above) for 2027; they stay for the API and others.
 
   - code: MFSGR01
     country: MY
@@ -551,7 +551,6 @@ zones:
     location: Hulu Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR02
     country: MY
@@ -559,7 +558,6 @@ zones:
     location: Gombak
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR03
     country: MY
@@ -567,7 +565,6 @@ zones:
     location: Petaling
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR04
     country: MY
@@ -575,7 +572,6 @@ zones:
     location: Hulu Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR05
     country: MY
@@ -583,7 +579,6 @@ zones:
     location: Sepang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR06
     country: MY
@@ -591,7 +586,6 @@ zones:
     location: Sabak Bernam
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR07
     country: MY
@@ -599,7 +593,6 @@ zones:
     location: Kuala Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR08
     country: MY
@@ -607,7 +600,6 @@ zones:
     location: Klang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: MFSGR09
     country: MY
@@ -615,7 +607,6 @@ zones:
     location: Kuala Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
-    hidden: true
 
   - code: TRG01
     country: MY
