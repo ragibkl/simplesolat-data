@@ -1,0 +1,57 @@
+name: Check e-Solat zone list
+
+# JAKIM said (18 Nov 2026) e-Solat will move Selangor to 9 district zones.
+# fetch_jakim.py only fetches zones we know, so watch the zone list itself
+# and open an issue when a code is added or removed or its districts change.
+# After acting on it, run scripts/check_esolat_zones.py --update and commit.
+
+on:
+  schedule:
+    - cron: '30 1 * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Compare with the last seen list
+        id: check
+        run: |
+          set +e
+          python3 scripts/check_esolat_zones.py > diff.txt
+          code=$?
+          cat diff.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" = 2 ]; then
+            echo "::warning::Couldn't read e-Solat's zone list (see log); will try again tomorrow"
+          fi
+
+      - name: Open an issue when the list changed
+        if: steps.check.outputs.code == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="e-Solat zone list changed"
+          if gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number' | grep -q .; then
+            echo "An issue is already open"
+            exit 0
+          fi
+          {
+            echo "e-Solat's zone list differs from sources/jakim/esolat_zones.json:"
+            echo
+            echo '```'
+            cat diff.txt
+            echo '```'
+            echo
+            echo "Check the new or changed zones (e.g. Selangor's district zones), map them in data/zones/MY.yaml and fetch_jakim.py, then run \`python3 scripts/check_esolat_zones.py --update\` and commit."
+          } > body.md
+          gh issue create --title "$title" --body-file body.md
