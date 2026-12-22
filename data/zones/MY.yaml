@@ -515,6 +515,10 @@ zones:
     state: Selangor
     location: Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, S.Alam
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code: from 2027 it's one district.
+    renamed:
+      - from: "2027-01-01"
+        location: Hulu Selangor
     shapes:
       - Gombak
       - Petaling
@@ -527,6 +531,10 @@ zones:
     state: Selangor
     location: Kuala Selangor, Sabak Bernam
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code: from 2027 it's one district.
+    renamed:
+      - from: "2027-01-01"
+        location: Gombak
     shapes:
       - Kuala Selangor
       - Sabak Bernam
@@ -536,6 +544,10 @@ zones:
     state: Selangor
     location: Klang, Kuala Langat
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code: from 2027 it's one district.
+    renamed:
+      - from: "2027-01-01"
+        location: Petaling
     shapes:
       - Klang
       - Kuala Langat
@@ -582,9 +594,10 @@ zones:
     timezone: Asia/Kuala_Lumpur
 
   # Selangor's district timetables from 2027 (Jabatan Mufti Negeri Selangor,
-  # sources/muftiselangor). On the apps' map since December 2026; their 2026
-  # months are copies of the JAKIM zone each district belonged to. JAKIM still
-  # publishes SGR01-03 (above) for 2027; they stay for the API and others.
+  # sources/muftiselangor). On the apps' map since December 2026 (their 2026
+  # months are copies of the JAKIM zone each district belonged to) until the
+  # apps move to JAKIM's SGR01-09 in January, which have the same times.
+  # `hidden`: left out of zone lists (API, zone pages); still served by code.
 
   - code: MFSGR01
     country: MY
@@ -592,6 +605,7 @@ zones:
     location: Hulu Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR02
     country: MY
@@ -599,6 +613,7 @@ zones:
     location: Gombak
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR03
     country: MY
@@ -606,6 +621,7 @@ zones:
     location: Petaling
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR04
     country: MY
@@ -613,6 +629,7 @@ zones:
     location: Hulu Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR05
     country: MY
@@ -620,6 +637,7 @@ zones:
     location: Sepang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR06
     country: MY
@@ -627,6 +645,7 @@ zones:
     location: Sabak Bernam
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR07
     country: MY
@@ -634,6 +653,7 @@ zones:
     location: Kuala Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR08
     country: MY
@@ -641,6 +661,7 @@ zones:
     location: Klang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: MFSGR09
     country: MY
@@ -648,6 +669,7 @@ zones:
     location: Kuala Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    hidden: true
 
   - code: TRG01
     country: MY
