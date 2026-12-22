@@ -12,9 +12,11 @@ Checks: every day of the year, times in order, and every day that
 data.gov.sg already has must match (at most 1% of times off, which allows
 for the odd typo on either side).
 
-Writes only whole months that have no file yet (or are provisional), marks
-their days "provisional": true and lists them in sources/provisional.json,
-so fetch_muis.py replaces them once data.gov.sg publishes.
+Writes only whole months that have no file yet (or are listed in
+sources/provisional.json), and lists them there, so fetch_muis.py replaces
+them once data.gov.sg publishes. The days are NOT marked "provisional": the
+PDF is MUIS's own timetable, the authority's; data.gov.sg is only a more
+convenient copy of it (user, 2026-12-22).
 
 Usage: python3 scripts/fetch_muis_pdf.py [--check]
 """
@@ -135,7 +137,7 @@ def main():
             key = f"SG/SGP01/{year}-{m:02d}"
             if os.path.exists(out) and key not in provisional:
                 continue  # data.gov.sg's
-            month = [dict(days[d], provisional=True) for d in sorted(days) if d[5:7] == f"{m:02d}"]
+            month = [days[d] for d in sorted(days) if d[5:7] == f"{m:02d}"]
             os.makedirs(OUT_DIR, exist_ok=True)
             with open(out, "w") as f:
                 json.dump(month, f, indent=2)
