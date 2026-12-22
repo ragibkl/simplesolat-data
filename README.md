@@ -8,6 +8,17 @@ Data is served via Netlify at:
 https://simplesolat-data.netlify.app/
 ```
 
+## Using it in your app
+
+Yes, you can. There's no need to ask.
+
+- **Use it freely:** the files on the CDN above, or the API at [api.simplesolat.com](https://api.simplesolat.com), in your app, website or project. Free, no key, no sign-up, commercial or not.
+- **Or take a copy:** fork or mirror this repo, [simplesolat-api](https://github.com/ragibkl/simplesolat-api) (run your own API) and the [simplesolat app](https://github.com/ragibkl/simplesolat). It's all open source.
+- **Credit the authority:** the prayer times belong to the authority that publishes them (JAKIM, MUIS, KHEU, Kemenag, Diyanet and others; each zone's `source`, or the API's `authority`), so name it where you show the times. If you use our maps, include their credit (see [License](#license)). A mention of simplesolat-data is welcome but optional.
+- **Best effort:** the CDN is Netlify's; the API runs on a home server in Malaysia, with no uptime guarantee. For heavy traffic or lower latency, use the CDN files or run your own copy. We try hard not to break file formats or the API.
+- **Cache on the device:** fetch a month and keep it, rather than asking every time.
+- **Found a new official source, or a mismatch?** Please [open an issue](https://github.com/ragibkl/simplesolat-data/issues). Shared findings help every app.
+
 ## Data available
 
 ### Countries
@@ -265,7 +276,7 @@ playwright install chromium  # needed for Turkey, Albania, and UAE fetch scripts
 
 The scripts and the way the data is put together are under the [MIT License](LICENSE). The data itself comes from the sources listed in [Data sources](#data-sources) and keeps their terms: prayer times belong to the authorities that publish them.
 
-Singapore: contains information from Muslim Prayer Timetable (consolidated) accessed from [data.gov.sg](https://data.gov.sg/datasets/d_a6a206cba471fe04b62dd886ef5eaf22/view), which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Until data.gov.sg publishes a year, its months come from MUIS's own yearly prayer timetable PDF on [muis.gov.sg](https://www.muis.gov.sg/resources/islamic-calendar/) (`scripts/fetch_muis_pdf.py`; marked `"provisional": true` and replaced automatically). MUIS's 2026 PDF matched data.gov.sg on 2,189 of 2,190 times; the other was a data.gov.sg typo.
+Singapore: contains information from Muslim Prayer Timetable (consolidated) accessed from [data.gov.sg](https://data.gov.sg/datasets/d_a6a206cba471fe04b62dd886ef5eaf22/view), which is made available under the terms of the [Singapore Open Data Licence version 1.0](https://data.gov.sg/open-data-licence). Until data.gov.sg publishes a year, its months come from MUIS's own yearly prayer timetable PDF on [muis.gov.sg](https://www.muis.gov.sg/resources/islamic-calendar/) (`scripts/fetch_muis_pdf.py`: MUIS's own timetable, so not marked provisional; replaced automatically by data.gov.sg's copy when it's published). MUIS's 2026 PDF matched data.gov.sg on 2,189 of 2,190 times; the other was a data.gov.sg typo.
 
 Malaysia's map (`MY-osm-geojson-*`, from 2026-11-09) is built from OpenStreetMap districts by `scripts/build_my_map.py`: district boundaries © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), and the built map is published under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The Rompin mukims inside it come from geoBoundaries MYS ADM3 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The file carries this credit in its `attribution` field.
 
