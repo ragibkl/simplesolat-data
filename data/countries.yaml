@@ -15,9 +15,11 @@ countries:
       - from: "2026-01-01"
         geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
         mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261109.json
+      # From 2027 Selangor's districts are JAKIM's SGR01-09 (same times as
+      # Mufti Selangor's tables, MFSGR01-09).
       - from: "2027-01-01"
         geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
-        mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270101.json
+        mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261222.json
 
   - code: SG
     name: Singapore
