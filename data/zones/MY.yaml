@@ -540,6 +540,47 @@ zones:
       - Klang
       - Kuala Langat
 
+  # From 2027 JAKIM's Selangor zones follow the districts (Jabatan Mufti
+  # Negeri Selangor's nine timetables): SGR01 Hulu Selangor, SGR02 Gombak,
+  # SGR03 Petaling (codes reused: until 2026 they were the three zones above),
+  # SGR04-09 below. Checked 2026-12-22: SGR0n's 2027 equals MFSGR0n exactly.
+
+  - code: SGR04
+    country: MY
+    state: Selangor
+    location: Hulu Langat
+    timezone: Asia/Kuala_Lumpur
+
+  - code: SGR05
+    country: MY
+    state: Selangor
+    location: Sepang
+    timezone: Asia/Kuala_Lumpur
+
+  - code: SGR06
+    country: MY
+    state: Selangor
+    location: Sabak Bernam
+    timezone: Asia/Kuala_Lumpur
+
+  - code: SGR07
+    country: MY
+    state: Selangor
+    location: Kuala Selangor
+    timezone: Asia/Kuala_Lumpur
+
+  - code: SGR08
+    country: MY
+    state: Selangor
+    location: Klang
+    timezone: Asia/Kuala_Lumpur
+
+  - code: SGR09
+    country: MY
+    state: Selangor
+    location: Kuala Langat
+    timezone: Asia/Kuala_Lumpur
+
   # Selangor's district timetables from 2027 (Jabatan Mufti Negeri Selangor,
   # sources/muftiselangor). On the apps' map since December 2026; their 2026
   # months are copies of the JAKIM zone each district belonged to. JAKIM still
