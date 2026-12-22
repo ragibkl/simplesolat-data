@@ -73,11 +73,6 @@ def check_collisions(country_files):
 # reason: reported as WARN, so the fetch jobs still save everything else.
 # Remove an entry once it's resolved.
 KNOWN_GAPS_NEXT_MONTH = {
-    # Brunei's 2027 Taqwim isn't published yet (imported by hand).
-    "BN/BRN01": "KHEU 2027 Taqwim not published yet",
-    "BN/BRN02": "KHEU 2027 Taqwim not published yet",
-    "BN/BRN03": "KHEU 2027 Taqwim not published yet",
-    "BN/BRN04": "KHEU 2027 Taqwim not published yet",
     # Diyanet still serves only 2026 for Marmaraereglisi.
     "TR/TR9875": "Diyanet has no 2027 for Marmaraereglisi yet",
 }

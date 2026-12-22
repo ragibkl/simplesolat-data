@@ -3,3 +3,7 @@
 pdfs:
   - year: "2026"
     url: https://www.mora.gov.bn/Muat%20Turun%20Library/PDI/TAQWIM%202026%20%C2%A9PDI2025.pdf
+  # Published 2026-12-22 (WordPress media library; not yet linked from the
+  # prayer-time page when imported).
+  - year: "2027"
+    url: https://www.mora.gov.bn/wp-content/uploads/2026/12/Taqwim-2027.pdf
