@@ -15,6 +15,7 @@ If CI fails, check GitHub Actions logs. Common issues:
 - MUIS: API key expired → regenerate at data.gov.sg, update GitHub secret
 - EQuran: 404 for specific zones → fill manually from KEMENAG (bimasislam.kemenag.go.id)
 - JAKIM: API down → retry via workflow_dispatch, data usually comes back
+- JAKIM corrects times after we fetched them → `check_jakim_times.yml` compares weekly and opens an issue; `scripts/check_jakim_times.py` says how to take or keep each difference
 - AWQAF: token extraction fails → WAF may be blocking CI IPs, run manually
 
 ### PDF sources (KHEU, ACJU)
