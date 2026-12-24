@@ -1,0 +1,60 @@
+name: Check JAKIM times
+
+# fetch_jakim.py skips months we already have, so compare them with e-Solat
+# weekly and open an issue when JAKIM has changed any. Nothing is updated
+# automatically: see scripts/check_jakim_times.py for what to do with one.
+
+on:
+  schedule:
+    - cron: '20 2 * * 2'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Compare with e-Solat
+        id: check
+        run: |
+          set +e
+          python3 scripts/check_jakim_times.py > diff.txt
+          code=$?
+          cat diff.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 = differences found (next step); anything else but 0 is a failure
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+
+      - name: Open or update the issue
+        if: steps.check.outputs.code == '3'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="JAKIM times differ from e-Solat"
+          {
+            echo "e-Solat now publishes different times from ours:"
+            echo
+            echo '```'
+            head -c 50000 diff.txt
+            echo '```'
+            echo
+            echo "Check which side is right (e-Solat has mistakes of its own), then:"
+            echo "- to take e-Solat's times, delete those month files in data/prayer-times/MY/, run \`python3 scripts/fetch_jakim.py\` and commit;"
+            echo "- to keep ours, run \`python3 scripts/check_jakim_times.py --keep ZONE\` and commit."
+          } > body.md
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --body-file body.md
+          elif [ "$(gh issue view "$number" --json body --jq .body)" != "$(cat body.md)" ]; then
+            gh issue edit "$number" --body-file body.md
+            gh issue comment "$number" --body "The list of differences changed; updated above."
+          fi
