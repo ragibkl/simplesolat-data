@@ -755,6 +755,14 @@ zones:
     source: Mufti Sarawak
     hidden: true
 
+  - code: MFSWK02
+    country: MY
+    state: Sarawak
+    location: Merapok
+    timezone: Asia/Kuala_Lumpur
+    source: Mufti Sarawak
+    hidden: true
+
   - code: MFSWK04
     country: MY
     state: Sarawak
