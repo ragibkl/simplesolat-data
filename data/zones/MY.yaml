@@ -771,6 +771,14 @@ zones:
     source: Mufti Sarawak
     hidden: true
 
+  - code: MFSWK05
+    country: MY
+    state: Sarawak
+    location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
+    timezone: Asia/Kuala_Lumpur
+    source: Mufti Sarawak
+    hidden: true
+
   - code: MFSWK07
     country: MY
     state: Sarawak
@@ -783,6 +791,14 @@ zones:
     country: MY
     state: Sarawak
     location: Bukit Mabong, Nanga Merit, Kapit, Song
+    timezone: Asia/Kuala_Lumpur
+    source: Mufti Sarawak
+    hidden: true
+
+  - code: MFSWK12
+    country: MY
+    state: Sarawak
+    location: Kota Padawan
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
     hidden: true
