@@ -128,7 +128,7 @@ points:
   - { zone: JHR03, lat: 1.3250, lng: 103.4400, note: Kukup stilt village (nearest district) }
   - { zone: TRG02, lat: 5.9100, lng: 102.7400, note: Pulau Perhentian (nearest district) }
   # Sarawak's 2027 zones (number in the mufti's list)
-  - { zone: MFSWK01, lat: 3.748, lng: 115.460, note: "Bario (zone 1)" }
+  - { zone: MFSWK01B, lat: 3.748, lng: 115.460, note: "Bario (zone 1)" }
   - { zone: MFSWK01, lat: 3.978, lng: 115.620, note: "Ba'kelalan (zone 1)" }
   - { zone: SWK09, lat: 4.957, lng: 115.506, note: "Merapok (zone 2)" }
   - { zone: SWK01, lat: 4.860, lng: 115.408, note: "Lawas (zone 3)" }
@@ -180,4 +180,5 @@ points:
   - { zone: SWK08, lat: 1.560, lng: 110.345, note: "Kuching (zone 12)" }
   - { zone: SWK08, lat: 1.805, lng: 109.778, note: "Sematan (zone 12)" }
   - { zone: SWK01, lat: 4.250, lng: 115.583, note: "Long Semadoh, north of Ba'kelalan (zone 3)" }
-  - { zone: MFSWK01, lat: 3.567, lng: 115.555, note: "Pa Dalih, Bario (zone 1)" }
+  - { zone: MFSWK01B, lat: 3.567, lng: 115.555, note: "Pa Dalih, Bario (zone 1)" }
+  - { zone: MFSWK07B, lat: 1.811, lng: 113.757, note: "Putai, Bukit Mabong (zone 7)" }
