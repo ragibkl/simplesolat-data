@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Fetch Sarawak's 2027 zones that JAKIM doesn't have yet from Jabatan Mufti
-Sarawak, and write them as zones MFSWK01, 04 and 07 (the mufti's numbers).
+Sarawak, and write them as zones MFSWK01, 04 and 07 (the mufti's numbers), plus 01B and
+07B, the parts of 1 and 7 that came from another JAKIM zone.
 
 Each zone PDF has one page per month, in order, with the columns day, Hijri
 day, weekday, Imsak, Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak in 12-hour

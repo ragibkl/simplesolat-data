@@ -23,6 +23,16 @@ pdfs:
     zone: MFSWK07
     number: 7
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
+  # The same tables again, for the part of the zone that came from another JAKIM
+  # zone (see legacy below).
+  - year: "2027"
+    zone: MFSWK01B
+    number: 1
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=aUZWaFVYM1g5UnRaRDUxMCtTdVQyUT09OjrnbKJ8BT7rZELASWIx6KAY
+  - year: "2027"
+    zone: MFSWK07B
+    number: 7
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
 
 # Checked against the JAKIM zone when the script runs, not written.
 same_as_jakim:
@@ -60,10 +70,15 @@ same_as_jakim:
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=KzEwd0txTzBXWmgzWDVJWURyYjZxUT09OjpMGcXTKNp0lp93A0tTZdCo
 
 # Before 2027 a zone takes the times of the JAKIM zone its places were in, so
-# the apps' map can switch just before the new year. Where a zone joins places
-# from two (Bario was SWK02; Bukit Mabong was SWK03), one had to be chosen.
+# the apps' map can switch early without changing anyone's times before
+# 1 January. Zones 1 and 7 join places from two JAKIM zones, so on the apps'
+# map each is in two parts until then, with the same times from 2027:
+#   MFSWK01 Ba'kelalan, MFSWK01B Bario; MFSWK07 Kapit and Song, MFSWK07B Bukit
+#   Mabong.
 legacy:
   "2026":
     MFSWK01: SWK01
+    MFSWK01B: SWK02
     MFSWK04: SWK03
     MFSWK07: SWK04
+    MFSWK07B: SWK03
