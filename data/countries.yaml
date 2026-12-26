@@ -2,11 +2,12 @@ countries:
   - code: MY
     name: Malaysia
     source: JAKIM
-    geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
+    geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261227.json
     # Selangor's nine district zones (MFSGR01-09), switched in December 2026
     # ahead of 1 January 2027: until then each district zone carries its
     # former JAKIM zone's 2026 times, so nothing changes before the new year.
-    mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270101.json
+    # Sarawak's 2027 zones (MFSWK01, 04, 07) since 31 December 2026, the same way.
+    mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261231.json
     shape_property: shapeName
     # The map in force on each date, for consumers that pick by date (the API).
     # geojson/mapping above are what apps use. Each entry applies from its

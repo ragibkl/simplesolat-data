@@ -735,7 +735,7 @@ zones:
   # Sarawak's 2027 zones that JAKIM doesn't have yet (Jabatan Mufti Sarawak's
   # zones 1, 4 and 7; sources/muftisarawak). The mufti's other zones have the
   # same times as a JAKIM zone. Their 2026 months are copies of a JAKIM zone.
-  # Hidden until the apps' map switches just before 1 January 2027.
+  # On the apps' map since 31 December 2026.
 
   - code: MFSWK01
     country: MY
@@ -743,7 +743,6 @@ zones:
     location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    hidden: true
 
   - code: MFSWK04
     country: MY
@@ -751,7 +750,6 @@ zones:
     location: Belaga, Sungai Asap, Long Murum, Long Busang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    hidden: true
 
   - code: MFSWK07
     country: MY
@@ -759,4 +757,3 @@ zones:
     location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    hidden: true

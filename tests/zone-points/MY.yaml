@@ -127,3 +127,57 @@ points:
   - { zone: PHG06, lat: 3.7117, lng: 101.7380, note: Bukit Fraser town }
   - { zone: JHR03, lat: 1.3250, lng: 103.4400, note: Kukup stilt village (nearest district) }
   - { zone: TRG02, lat: 5.9100, lng: 102.7400, note: Pulau Perhentian (nearest district) }
+  # Sarawak's 2027 zones (number in the mufti's list)
+  - { zone: MFSWK01, lat: 3.748, lng: 115.460, note: "Bario (zone 1)" }
+  - { zone: MFSWK01, lat: 3.978, lng: 115.620, note: "Ba'kelalan (zone 1)" }
+  - { zone: SWK09, lat: 4.957, lng: 115.506, note: "Merapok (zone 2)" }
+  - { zone: SWK01, lat: 4.860, lng: 115.408, note: "Lawas (zone 3)" }
+  - { zone: SWK01, lat: 4.753, lng: 115.009, note: "Limbang (zone 3)" }
+  - { zone: MFSWK04, lat: 2.706, lng: 113.782, note: "Belaga (zone 4)" }
+  - { zone: MFSWK04, lat: 3.049, lng: 113.916, note: "Sg Asap (zone 4)" }
+  - { zone: MFSWK04, lat: 1.872, lng: 114.314, note: "Long Busang (zone 4)" }
+  - { zone: SWK02, lat: 4.394, lng: 113.988, note: "Miri (zone 5)" }
+  - { zone: SWK02, lat: 4.180, lng: 114.321, note: "Marudi (zone 5)" }
+  - { zone: SWK02, lat: 4.044, lng: 114.809, note: "Mulu (zone 5)" }
+  - { zone: SWK02, lat: 4.058, lng: 113.846, note: "Bekenu (zone 5)" }
+  - { zone: SWK02, lat: 3.862, lng: 113.715, note: "Niah (zone 5)" }
+  - { zone: SWK03, lat: 3.187, lng: 113.047, note: "Bintulu (zone 6)" }
+  - { zone: SWK03, lat: 2.878, lng: 112.852, note: "Tatau (zone 6)" }
+  - { zone: SWK03, lat: 3.109, lng: 113.269, note: "Sebauh (zone 6)" }
+  - { zone: MFSWK07, lat: 2.283, lng: 113.126, note: "Nanga Merit (zone 7)" }
+  - { zone: MFSWK07, lat: 2.014, lng: 112.936, note: "Kapit (zone 7)" }
+  - { zone: MFSWK07, lat: 2.007, lng: 112.549, note: "Song (zone 7)" }
+  - { zone: SWK04, lat: 2.926, lng: 112.543, note: "Balingian (zone 8)" }
+  - { zone: SWK04, lat: 2.893, lng: 112.091, note: "Mukah (zone 8)" }
+  - { zone: SWK04, lat: 2.821, lng: 111.706, note: "Igan (zone 8)" }
+  - { zone: SWK04, lat: 2.524, lng: 112.326, note: "Selangau (zone 8)" }
+  - { zone: SWK04, lat: 2.100, lng: 112.157, note: "Kanowit (zone 8)" }
+  - { zone: SWK04, lat: 2.291, lng: 111.826, note: "Sibu (zone 8)" }
+  - { zone: SWK05, lat: 2.674, lng: 111.534, note: "Matu (zone 9)" }
+  - { zone: SWK05, lat: 2.514, lng: 111.432, note: "Daro (zone 9)" }
+  - { zone: SWK05, lat: 2.024, lng: 111.918, note: "Julau (zone 9)" }
+  - { zone: SWK05, lat: 2.168, lng: 111.636, note: "Bintangor (zone 9)" }
+  - { zone: SWK05, lat: 2.129, lng: 111.523, note: "Sarikei (zone 9)" }
+  - { zone: SWK05, lat: 2.134, lng: 111.336, note: "Tg Manis (zone 9)" }
+  - { zone: SWK05, lat: 2.234, lng: 111.220, note: "Belawai (zone 9)" }
+  - { zone: SWK05, lat: 1.894, lng: 111.681, note: "Pakan (zone 9)" }
+  - { zone: SWK06, lat: 1.801, lng: 111.121, note: "Kabong (zone 10)" }
+  - { zone: SWK06, lat: 1.741, lng: 111.337, note: "Saratok (zone 10)" }
+  - { zone: SWK06, lat: 1.618, lng: 111.293, note: "Pusa (zone 10)" }
+  - { zone: SWK06, lat: 1.412, lng: 111.528, note: "Betong (zone 10)" }
+  - { zone: SWK06, lat: 1.043, lng: 111.832, note: "Lubok Antu (zone 10)" }
+  - { zone: SWK06, lat: 1.352, lng: 111.170, note: "Lingga (zone 10)" }
+  - { zone: SWK06, lat: 1.140, lng: 111.118, note: "Pantu (zone 10)" }
+  - { zone: SWK07, lat: 1.660, lng: 111.037, note: "Maludam (zone 11)" }
+  - { zone: SWK07, lat: 1.518, lng: 110.936, note: "Sebuyau (zone 11)" }
+  - { zone: SWK07, lat: 1.392, lng: 110.753, note: "Simunjan (zone 11)" }
+  - { zone: SWK07, lat: 1.015, lng: 110.355, note: "Tebedu (zone 11)" }
+  - { zone: SWK07, lat: 1.050, lng: 110.757, note: "Balai Ringin (zone 11)" }
+  - { zone: SWK07, lat: 1.169, lng: 110.569, note: "Serian (zone 11)" }
+  - { zone: SWK07, lat: 1.464, lng: 110.489, note: "Samarahan (zone 11)" }
+  - { zone: SWK08, lat: 1.361, lng: 110.404, note: "Siburan (zone 12)" }
+  - { zone: SWK08, lat: 1.418, lng: 110.155, note: "Bau (zone 12)" }
+  - { zone: SWK08, lat: 1.560, lng: 110.345, note: "Kuching (zone 12)" }
+  - { zone: SWK08, lat: 1.805, lng: 109.778, note: "Sematan (zone 12)" }
+  - { zone: SWK01, lat: 4.250, lng: 115.583, note: "Long Semadoh, north of Ba'kelalan (zone 3)" }
+  - { zone: MFSWK01, lat: 3.567, lng: 115.555, note: "Pa Dalih, Bario (zone 1)" }
