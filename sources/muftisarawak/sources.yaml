@@ -9,7 +9,9 @@
 #   zone 2 = SWK09, 3 = SWK01, 6 = SWK03, 8 = SWK04, 9 = SWK05, 10 = SWK06,
 #   11 = SWK07, 12 = SWK08
 # and stay on it (which also keeps JAKIM's Dhuha; the mufti publishes none).
-# Zone 5 is SWK02 plus 0-1 minute: it stays on SWK02 too, until JAKIM updates.
+# Zone 5 is SWK02 plus 0-1 minute (1 minute later on about a third of the days):
+# it stays on SWK02 too, until JAKIM updates. Its PDF:
+#   https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=NlhEQUpMcGpkRXAyWndQS01ScHgvdz09OjoO3mCp0Lgh7Q1StNjc5HZk
 pdfs:
   - year: "2027"
     zone: MFSWK01
@@ -75,6 +77,9 @@ same_as_jakim:
 # map each is in two parts until then, with the same times from 2027:
 #   MFSWK01 Ba'kelalan, MFSWK01B Bario; MFSWK07 Kapit and Song, MFSWK07B Bukit
 #   Mabong.
+# MFSWK02 is Merapok outside JAKIM's Zon Khas: SWK01's times (2-3 minutes later)
+# until the end of 2026, SWK09's from 2027. Igan and Maludam need nothing like
+# this: JAKIM already lists them in SWK04 and SWK07.
 legacy:
   "2026":
     MFSWK01: SWK01
@@ -82,3 +87,6 @@ legacy:
     MFSWK04: SWK03
     MFSWK07: SWK04
     MFSWK07B: SWK03
+    MFSWK02: SWK01
+  "2027":
+    MFSWK02: SWK09
