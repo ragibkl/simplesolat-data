@@ -191,3 +191,9 @@ points:
   - { zone: SWK02, lat: 3.554, lng: 115.495, note: "Ramudu (zone 5)" }
   - { zone: SWK02, lat: 3.203, lng: 115.394, note: "Long Banga (zone 5)" }
   - { zone: SWK02, lat: 3.421, lng: 115.154, note: "Long Lellang (zone 5)" }
+  - { zone: SWK07, lat: 1.673, lng: 111.124, note: "Kampung Spinang, Maludam (zone 11)" }
+  - { zone: SWK06, lat: 1.639, lng: 111.208, note: "Beladin (zone 10)" }
+  - { zone: SWK07, lat: 1.250, lng: 111.040, note: "Ulu Sebuyau, to Pantu district in 2021 (zone 11)" }
+  - { zone: SWK01, lat: 4.940, lng: 115.450, note: "Kuala Lawas, east bank (zone 3)" }
+  - { zone: SWK09, lat: 4.9611, lng: 115.4830, note: "Just west of the mufti's Kampung Patarikan point (zone 2)" }
+  - { zone: SWK04, lat: 2.840, lng: 111.758, note: "Between Igan and Dalat (zone 8)" }
