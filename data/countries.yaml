@@ -16,10 +16,12 @@ countries:
         geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
         mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261109.json
       # From 2027 Selangor's districts are JAKIM's SGR01-09 (same times as
-      # Mufti Selangor's tables, MFSGR01-09).
+      # Mufti Selangor's tables, MFSGR01-09), and
+      # Sarawak has 12 zones: MFSWK01, 04 and 07 (Mufti Sarawak) are new, the
+      # others have the times of a JAKIM zone.
       - from: "2027-01-01"
-        geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261109.json
-        mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261222.json
+        geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261227.json
+        mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20261227.json
 
   - code: SG
     name: Singapore

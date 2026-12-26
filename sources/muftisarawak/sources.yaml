@@ -1,0 +1,69 @@
+# Jabatan Mufti Sarawak: prayer timetables per zone.
+# Source page: https://muftinegeri.sarawak.gov.my/web/subpage/webpage_view/206
+# From 2027 Sarawak has 12 zones instead of 9 (Fatwa Committee 6 May 2026,
+# Majlis Islam Sarawak 22 September 2026). JAKIM's e-Solat still has the 9 old
+# zones for 2027 (checked 2026-12-26), so the new ones come from the mufti.
+#
+# Only the zones whose times JAKIM doesn't have get zones of their own here.
+# The others are the same as a JAKIM zone, all 365 days of 2027:
+#   zone 2 = SWK09, 3 = SWK01, 6 = SWK03, 8 = SWK04, 9 = SWK05, 10 = SWK06,
+#   11 = SWK07, 12 = SWK08
+# and stay on it (which also keeps JAKIM's Dhuha; the mufti publishes none).
+# Zone 5 is SWK02 plus 0-1 minute: it stays on SWK02 too, until JAKIM updates.
+pdfs:
+  - year: "2027"
+    zone: MFSWK01
+    number: 1
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=aUZWaFVYM1g5UnRaRDUxMCtTdVQyUT09OjrnbKJ8BT7rZELASWIx6KAY
+  - year: "2027"
+    zone: MFSWK04
+    number: 4
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=MDFzNzBuNWI3aDJCMmk2VkE0RWJpZz09Ojqfeassh0va4hcj_NyOqsQk
+  - year: "2027"
+    zone: MFSWK07
+    number: 7
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
+
+# Checked against the JAKIM zone when the script runs, not written.
+same_as_jakim:
+  - year: "2027"
+    zone: SWK09
+    number: 2
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VUxzSnNVUlFoZWQ1MDZ3Mnk2Q0hXZz09OjrzykhjowYAVmUqDohdXRWl
+  - year: "2027"
+    zone: SWK01
+    number: 3
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WVBVU00yV1dIR0JyeCtidmREd1V1Zz09OjowxSWg0UmKGrauvhSqfTQf
+  - year: "2027"
+    zone: SWK03
+    number: 6
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WWkrLzJ3VitLd1ZHNTlUNjlwbW9TUT09OjootsJ1POlfsROVmTklwDwV
+  - year: "2027"
+    zone: SWK04
+    number: 8
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=NjdpeXExRXVBZzJRRk42M0U1YVJzQT09Ojq5SuYnEKqDk_DOVzQbDNBw
+  - year: "2027"
+    zone: SWK05
+    number: 9
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=MHdjV0luN3VUV2p2SktWN09Wb1JXdz09OjrotuYtgLA9x5S2pvzpCclh
+  - year: "2027"
+    zone: SWK06
+    number: 10
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VmNmWEVVRUlFWmxUZGhoODk2c3hLdz09OjoASvwtFTW0DtbmxhpiOs2F
+  - year: "2027"
+    zone: SWK07
+    number: 11
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VjB4VXBOUEV0YmJIb1d5ZkRCZWZjdz09OjprWO8AyP4bfxy265rpH1p7
+  - year: "2027"
+    zone: SWK08
+    number: 12
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=KzEwd0txTzBXWmgzWDVJWURyYjZxUT09OjpMGcXTKNp0lp93A0tTZdCo
+
+# Before 2027 a zone takes the times of the JAKIM zone its places were in, so
+# the apps' map can switch just before the new year. Where a zone joins places
+# from two (Bario was SWK02; Bukit Mabong was SWK03), one had to be chosen.
+legacy:
+  "2026":
+    MFSWK01: SWK01
+    MFSWK04: SWK03
+    MFSWK07: SWK04
