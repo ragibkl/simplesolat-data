@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
 Fetch Sarawak's 2027 zones that JAKIM doesn't have yet from Jabatan Mufti
-Sarawak, and write them as zones MFSWK01, 04 and 07 (the mufti's numbers), plus 01B and
-07B, the parts of 1 and 7 that came from another JAKIM zone.
+Sarawak, and write them as zones MFSWK01, 04, 05 and 07 (the mufti's numbers),
+plus 01B and 07B, the parts of 1 and 7 that came from another JAKIM zone.
 
 Each zone PDF has one page per month, in order, with the columns day, Hijri
 day, weekday, Imsak, Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak in 12-hour
-times. There is no Dhuha column, so these zones have no dhuha. The zone number
+times. There is no Dhuha column, so these zones have no dhuha,
+except zone 5, whose times are within a minute of JAKIM's SWK02: it has SWK02's. The zone number
 is on the first page.
 
 The mufti's other zones are the same as a JAKIM zone; the script checks that
@@ -80,6 +81,17 @@ def differences(zone, year, months):
     return n
 
 
+def add_dhuha(months, year, zone):
+    """Put in the JAKIM zone's Dhuha, in the usual place after syuruk."""
+    for month, entries in months.items():
+        with open(os.path.join(OUT_DIR, zone, f"{year}-{month:02d}.json")) as f:
+            theirs = {e["date"]: e["dhuha"] for e in json.load(f)}
+        months[month] = [
+            {k: v for key in e for k, v in
+             ([(key, e[key]), ("dhuha", theirs[e["date"]])] if key == "syuruk" else [(key, e[key])])}
+            for e in entries]
+
+
 def main():
     with open(SOURCES_YAML) as f:
         sources = yaml.safe_load(f)
@@ -95,6 +107,8 @@ def main():
             changed += copy_legacy(zone, year, source_zone)
     for entry in sources["pdfs"]:
         months = months_of(entry)
+        if entry.get("dhuha_from"):
+            add_dhuha(months, entry["year"], entry["dhuha_from"])
         n = sum(write(entry["zone"], entry["year"], m, months[m]) for m in months)
         print(f"  {entry['zone']}/{entry['year']}: 12 months, {n} changed")
         changed += n

@@ -21,6 +21,9 @@ poster only decides where there is no such border:
   poster.
 - Ulu Sebuyau (zone 11): Pantu district got it from Simunjan in 2021; the
   poster has it in zone 11 still. Added to Sebuyau.
+- Kota Padawan (zone 12): on the line between Kuching and Samarahan districts,
+  its town centre just inside Samarahan (zone 11). "Padawan" is in the list for
+  zone 12: a small circle.
 - Igan (zone 8; the rest of Matu is zone 9): a small circle around the town,
   which the poster has right on the border, and the coast from there to Dalat.
 
@@ -91,10 +94,11 @@ def main():
                                   .intersection(shapes['Bukit Mabong']), 1.872, 114.314),
         'Maludam': shapes['Pusa'].intersection(admin['Maludam']).union(
             with_point(shapes['Pusa'].difference(poster[10].buffer(KM / 2)), 1.660, 111.037)),
+        'Kota Padawan': circle(1.4277, 110.3256, 1.0).intersection(shapes['Samarahan']),
         'Igan': circle(2.821, 111.706, 5.0).union(box(111.706, 2.776, 112, 3)).intersection(shapes['Matu']),
     }
     sources = {'Bario': ['Miri'], "Ba'kelalan": ['Lawas'], 'Merapok': ['Lawas'],
-               'Long Busang': ['Bukit Mabong'], 'Maludam': ['Pusa'], 'Igan': ['Matu']}
+               'Long Busang': ['Bukit Mabong'], 'Maludam': ['Pusa'], 'Igan': ['Matu'], 'Kota Padawan': ['Samarahan']}
     for name, districts in sources.items():
         assert not new[name].is_empty and name not in shapes, name
         for d in districts:

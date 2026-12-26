@@ -87,7 +87,7 @@ points:
   # Sarawak
   - { zone: SWK01, lat: 4.7500, lng: 115.0000, note: Limbang }
   - { zone: SWK01, lat: 4.8547, lng: 115.4078, note: Lawas }
-  - { zone: SWK02, lat: 4.3995, lng: 113.9914, note: Miri }
+  - { zone: MFSWK05, lat: 4.3995, lng: 113.9914, note: Miri }
   - { zone: SWK03, lat: 3.1667, lng: 113.0333, note: Bintulu }
   - { zone: SWK04, lat: 2.2870, lng: 111.8305, note: Sibu }
   - { zone: SWK05, lat: 2.1333, lng: 111.5167, note: Sarikei }
@@ -114,7 +114,7 @@ points:
   - { zone: SBH02, lat: 5.7500, lng: 117.0000, note: Telupid (was Ranau) }
   - { zone: SBH02, lat: 6.2500, lng: 117.0000, note: Beluran (was Ranau) }
   - { zone: SBH09, lat: 5.0000, lng: 116.0000, note: Tenom (was Keningau) }
-  - { zone: SWK02, lat: 3.5000, lng: 113.5000, note: Subis (was Bintulu) }
+  - { zone: MFSWK05, lat: 3.5000, lng: 113.5000, note: Subis (was Bintulu) }
   - { zone: SWK08, lat: 1.2000, lng: 110.4000, note: Kampung Sira, Padawan (was Serian) }
   - { zone: SWK08, lat: 1.2500, lng: 110.3500, note: Kampung Simpok, Padawan (was Serian) }
   - { zone: SBH01, lat: 5.5500, lng: 118.0000, note: Sandakan district edge (was Kinabatangan) }
@@ -136,11 +136,11 @@ points:
   - { zone: MFSWK04, lat: 2.706, lng: 113.782, note: "Belaga (zone 4)" }
   - { zone: MFSWK04, lat: 3.049, lng: 113.916, note: "Sg Asap (zone 4)" }
   - { zone: MFSWK04, lat: 1.872, lng: 114.314, note: "Long Busang (zone 4)" }
-  - { zone: SWK02, lat: 4.394, lng: 113.988, note: "Miri (zone 5)" }
-  - { zone: SWK02, lat: 4.180, lng: 114.321, note: "Marudi (zone 5)" }
-  - { zone: SWK02, lat: 4.044, lng: 114.809, note: "Mulu (zone 5)" }
-  - { zone: SWK02, lat: 4.058, lng: 113.846, note: "Bekenu (zone 5)" }
-  - { zone: SWK02, lat: 3.862, lng: 113.715, note: "Niah (zone 5)" }
+  - { zone: MFSWK05, lat: 4.394, lng: 113.988, note: "Miri (zone 5)" }
+  - { zone: MFSWK05, lat: 4.180, lng: 114.321, note: "Marudi (zone 5)" }
+  - { zone: MFSWK05, lat: 4.044, lng: 114.809, note: "Mulu (zone 5)" }
+  - { zone: MFSWK05, lat: 4.058, lng: 113.846, note: "Bekenu (zone 5)" }
+  - { zone: MFSWK05, lat: 3.862, lng: 113.715, note: "Niah (zone 5)" }
   - { zone: SWK03, lat: 3.187, lng: 113.047, note: "Bintulu (zone 6)" }
   - { zone: SWK03, lat: 2.878, lng: 112.852, note: "Tatau (zone 6)" }
   - { zone: SWK03, lat: 3.109, lng: 113.269, note: "Sebauh (zone 6)" }
@@ -180,15 +180,16 @@ points:
   - { zone: SWK08, lat: 1.560, lng: 110.345, note: "Kuching (zone 12)" }
   - { zone: SWK08, lat: 1.805, lng: 109.778, note: "Sematan (zone 12)" }
   - { zone: SWK01, lat: 4.250, lng: 115.583, note: "Long Semadoh, north of Ba'kelalan (zone 3)" }
-  - { zone: SWK02, lat: 3.567, lng: 115.555, note: "Pa Dalih, south of Bario (zone 5)" }
+  - { zone: MFSWK05, lat: 3.567, lng: 115.555, note: "Pa Dalih, south of Bario (zone 5)" }
   - { zone: MFSWK01B, lat: 3.738, lng: 115.509, note: "Pa Umor (zone 1)" }
   - { zone: MFSWK01B, lat: 3.810, lng: 115.522, note: "Pa Lungan (zone 1)" }
-  - { zone: SWK02, lat: 3.595, lng: 115.528, note: "Pa Mada (zone 5)" }
-  - { zone: SWK02, lat: 3.554, lng: 115.495, note: "Ramudu (zone 5)" }
-  - { zone: SWK02, lat: 3.203, lng: 115.394, note: "Long Banga (zone 5)" }
-  - { zone: SWK02, lat: 3.421, lng: 115.154, note: "Long Lellang (zone 5)" }
+  - { zone: MFSWK05, lat: 3.595, lng: 115.528, note: "Pa Mada (zone 5)" }
+  - { zone: MFSWK05, lat: 3.554, lng: 115.495, note: "Ramudu (zone 5)" }
+  - { zone: MFSWK05, lat: 3.203, lng: 115.394, note: "Long Banga (zone 5)" }
+  - { zone: MFSWK05, lat: 3.421, lng: 115.154, note: "Long Lellang (zone 5)" }
   - { zone: SWK07, lat: 1.673, lng: 111.124, note: "Kampung Spinang, Maludam (zone 11)" }
   - { zone: SWK06, lat: 1.639, lng: 111.208, note: "Beladin (zone 10)" }
+  - { zone: MFSWK12, lat: 1.4277, lng: 110.3256, note: "Kota Padawan (zone 12)" }
   - { zone: SWK07, lat: 1.250, lng: 111.040, note: "Ulu Sebuyau, to Pantu district in 2021 (zone 11)" }
   - { zone: SWK01, lat: 4.940, lng: 115.450, note: "Kuala Lawas, east bank (zone 3)" }
   - { zone: MFSWK02, lat: 4.9611, lng: 115.4830, note: "Just west of the mufti's Kampung Patarikan point (zone 2)" }
