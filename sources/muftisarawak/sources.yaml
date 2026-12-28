@@ -8,12 +8,18 @@
 # mufti's. The others are the same as a JAKIM zone, all 365 days of 2027:
 #   zone 2 = SWK09, 3 = SWK01, 6 = SWK03, 8 = SWK04, 9 = SWK05, 10 = SWK06,
 #   11 = SWK07, 12 = SWK08
-# and stay on it there (which also keeps JAKIM's Dhuha; the mufti publishes
-# none). The areas (API v3) follow the mufti's own zones everywhere, without
+# and stay on it there (which also keeps JAKIM's Dhuha, 23-26 minutes after
+# syuruk). The areas (API v3) follow the mufti's own zones everywhere, with his
 # Dhuha.
 # Zone 5 is SWK02 plus 0-1 minute (1 minute later on about a third of the days,
 # Maghrib in Ramadan too), so it's MFSWK05: the mufti's times, with SWK02's
 # Dhuha (dhuha_from).
+# Dhuha isn't in the timetables. The mufti's Irsyad on it (JMS20251010-001) says
+# it starts "setelah terbit matahari kadar segalah (lebih kurang 28 minit selepas
+# waktu syuruk)". Decided 2026-12-28; can be revised.
+# https://muftinegeri.sarawak.gov.my/web/subpage/irsyad_details/&rid=K2JTUURjcTJsbXlrT1dkRUFnVVNRQT09OjrvLKbt19FqCRz2-MQfq0Tc
+dhuha_after_syuruk: 28
+
 pdfs:
   - year: "2027"
     zone: MFSWK01

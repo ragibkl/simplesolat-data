@@ -7,9 +7,10 @@ plus 01B and 07B, the parts of 1 and 7 that came from another JAKIM zone. Also
 
 Each zone PDF has one page per month, in order, with the columns day, Hijri
 day, weekday, Imsak, Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak in 12-hour
-times. There is no Dhuha column, so these zones have no dhuha,
-except zone 5, whose times are within a minute of JAKIM's SWK02: it has SWK02's. The zone number
-is on the first page.
+times. There is no Dhuha column; the mufti gives it elsewhere as about 28
+minutes after syuruk (dhuha_after_syuruk in sources.yaml). Zone 5 has JAKIM's
+SWK02 Dhuha for now, so the apps show no change there; the areas have the
+mufti's (scripts/build_areas.py). The zone number is on the first page.
 
 The script checks that the zones that were the same as a JAKIM zone still are. Details: sources/muftisarawak/sources.yaml. PDFs are cached in
 sources/muftisarawak/pdfs/ (not committed).
@@ -28,7 +29,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_muftiselangor import (  # noqa: E402
-    FIELDS, MONTHS, OUT_DIR, ROOT, TIME, copy_legacy, download, to_24h, write,
+    FIELDS, MONTHS, OUT_DIR, ROOT, TIME, copy_legacy, download, to_24h, with_dhuha, write,
 )
 
 SOURCES_YAML = os.path.join(ROOT, "sources", "muftisarawak", "sources.yaml")
@@ -109,6 +110,9 @@ def main():
         months = months_of(entry)
         if entry.get("dhuha_from"):
             add_dhuha(months, entry["year"], entry["dhuha_from"])
+        else:
+            months = {m: [with_dhuha(e, sources["dhuha_after_syuruk"]) for e in entries]
+                      for m, entries in months.items()}
         n = sum(write(entry["zone"], entry["year"], m, months[m]) for m in months)
         print(f"  {entry['zone']}/{entry['year']}: 12 months, {n} changed")
         changed += n
