@@ -195,3 +195,17 @@ points:
   - { zone: MFSWK02, lat: 4.9611, lng: 115.4830, note: "Just west of the mufti's Kampung Patarikan point (zone 2)" }
   - { zone: SWK04, lat: 2.840, lng: 111.758, note: "Between Igan and Dalat (zone 8)" }
   - { zone: MFSWK07B, lat: 1.811, lng: 113.757, note: "Putai, Bukit Mabong (zone 7)" }
+  # Top of Penang Hill (Mufti Pulau Pinang), and places below it
+  - { zone: MFPNG02, lat: 5.4237, lng: 100.2694, note: "Penang Hill, upper station" }
+  - { zone: MFPNG02, lat: 5.4247, lng: 100.2681, note: "Penang Hill, Masjid Bukit Bendera" }
+  - { zone: MFPNG02, lat: 5.4242, lng: 100.2694, note: "Penang Hill, David Brown's" }
+  - { zone: MFPNG02, lat: 5.4303, lng: 100.2712, note: "Penang Hill, Crag Hotel" }
+  - { zone: MFPNG02, lat: 5.4228, lng: 100.2661, note: "Penang Hill, The Habitat" }
+  - { zone: MFPNG02, lat: 5.4156, lng: 100.2597, note: "Penang Hill, Kopi Hutan" }
+  - { zone: MFPNG02, lat: 5.4271, lng: 100.2524, note: "Penang Hill, Western Hill" }
+  - { zone: MFPNG02, lat: 5.4112, lng: 100.2510, note: "Penang Hill, Tiger Hill" }
+  - { zone: MFPNG02, lat: 5.4314, lng: 100.2725, note: "Penang Hill, far end of the Crag Hotel" }
+  - { zone: PNG01, lat: 5.4158, lng: 100.2738, note: "Penang Hill, middle station" }
+  - { zone: PNG01, lat: 5.4088, lng: 100.2771, note: "Penang Hill, lower station" }
+  - { zone: PNG01, lat: 5.4010, lng: 100.2780, note: Air Itam }
+  - { zone: PNG01, lat: 5.3520, lng: 100.2350, note: Balik Pulau }

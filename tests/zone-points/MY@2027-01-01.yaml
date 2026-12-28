@@ -138,3 +138,4 @@ points:
   - { zone: SWK03, lat: 2.706, lng: 113.782, note: "Belaga (JAKIM zone 3)" }
   - { zone: SWK04, lat: 2.014, lng: 112.936, note: "Kapit (JAKIM zone 4)" }
   - { zone: SWK04, lat: 2.007, lng: 112.549, note: "Song (JAKIM zone 4)" }
+  - { zone: PNG01, lat: 5.4237, lng: 100.2694, note: "Penang Hill, upper station (JAKIM has no zone for the hill)" }
