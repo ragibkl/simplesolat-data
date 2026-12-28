@@ -228,6 +228,12 @@ Maps geojson shape property to zone code and state. Derived from zone files via 
 
 **Note on AL (Albania):** The authority is the **Muslim Community of Albania (KMSH)**, which publishes **Diyanet's** (Turkey, Presidency of Religious Affairs) prayer times for Albanian cities on its own site ([namaz.kmsh.al](https://namaz.kmsh.al)) — verified by an exact match to Diyanet's data. So Albania is fetched from Diyanet's international database using the **same scraper as Turkey** (`scripts/fetch_diyanet.py AL`), just with the 20 Albanian city IDs. Zone codes are `AL{diyanetId}`.
 
+## Areas (Malaysia)
+
+JAKIM's zone codes change meaning (`SGR02` is Kuala Selangor in 2026 and Gombak in 2027), so each shape on the apps' map also has a permanent ID, such as `MY-SWK-MIRI`. `data/areas/MY.yaml` lists them, and which zone's timetable each follows from which date. **An ID is never changed or reused.** When a district moves to another zone, only the table changes; when a district is split, the new part gets a new ID.
+
+`scripts/build_areas.py` writes `prayer-times/MY/<ID>/<YYYY-MM>.json` at deploy, in the same format as a zone's files. The apps don't use the areas yet, and the whole-country files don't include them. `scripts/check_areas.py` checks that the IDs are permanent and that every area has the times the apps show there; on pull requests it lists the areas whose times change, from when, and by how much.
+
 ## Inclusion criteria
 
 This repo mirrors authorities that give **specific per-zone, per-day** prayer times that mosques actually azan from, whether as a published table, an official API (Saudi Arabia) or an official app whose calculation we can reproduce exactly (Oman). When the official body publishes only a general calculation method, the [mobile app](https://github.com/ragibkl/simplesolat) falls back to client-side calculation via [adhan-js](https://github.com/batoulapps/adhan-js) — no entry needed here.

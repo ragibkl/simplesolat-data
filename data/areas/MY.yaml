@@ -1,0 +1,229 @@
+# Malaysia's areas: every shape on the apps' map, with a permanent ID.
+#
+# IDs are never changed or reused, even when a place is renamed. A new area
+# (a district is split) gets a new ID; the rest of the district keeps the old
+# one. Format: country, state (the letters in JAKIM's codes), place; only A-Z,
+# 0-9 and hyphens.
+#
+# zones: which timetable (data/zones/MY.yaml) the area follows, from which
+# date. When a district moves to another zone, add a date here; the ID stays.
+#
+# scripts/build_areas.py writes each area's month files from this table at
+# deploy; scripts/check_areas.py checks it.
+#
+# Names: today's official ones where the map's shape has an older one (Kulai,
+# Tangkak). Rompin is the coast (JAKIM's Zon Khas Rompin: mukim Rompin, Endau
+# and Pontian); the rest of the district is Muadzam Shah.
+areas:
+  # Johor
+  - { id: MY-JHR-BATU-PAHAT, name: Batu Pahat, state: Johor, shape: Batu Pahat, zones: { 2026-01-01: JHR04 } }
+  - { id: MY-JHR-JOHOR-BAHRU, name: Johor Bahru, state: Johor, shape: Johor Bahru, zones: { 2026-01-01: JHR02 } }
+  - { id: MY-JHR-KLUANG, name: Kluang, state: Johor, shape: Kluang, zones: { 2026-01-01: JHR03 } }
+  - { id: MY-JHR-KOTA-TINGGI, name: Kota Tinggi, state: Johor, shape: Kota Tinggi, zones: { 2026-01-01: JHR02 } }
+  - { id: MY-JHR-KULAI, name: Kulai, state: Johor, shape: Kulaijaya, zones: { 2026-01-01: JHR02 } }
+  - { id: MY-JHR-MERSING, name: Mersing, state: Johor, shape: Mersing, zones: { 2026-01-01: JHR02 } }
+  - { id: MY-JHR-MUAR, name: Muar, state: Johor, shape: Muar, zones: { 2026-01-01: JHR04 } }
+  - { id: MY-JHR-PONTIAN, name: Pontian, state: Johor, shape: Pontian, zones: { 2026-01-01: JHR03 } }
+  - { id: MY-JHR-PULAU-AUR, name: Pulau Aur dan Pulau Pemanggil, state: Johor, shape: Pulau Aur dan Pulau Pemanggil, zones: { 2026-01-01: JHR01 } }
+  - { id: MY-JHR-SEGAMAT, name: Segamat, state: Johor, shape: Segamat, zones: { 2026-01-01: JHR04 } }
+  - { id: MY-JHR-TANGKAK, name: Tangkak, state: Johor, shape: Ledang, zones: { 2026-01-01: JHR04 } }
+
+  # Kedah
+  - { id: MY-KDH-BALING, name: Baling, state: Kedah, shape: Baling, zones: { 2026-01-01: KDH04 } }
+  - { id: MY-KDH-BANDAR-BAHARU, name: Bandar Baharu, state: Kedah, shape: Bandar Baharu, zones: { 2026-01-01: KDH05 } }
+  - { id: MY-KDH-GUNUNG-JERAI, name: Gunung Jerai, state: Kedah, shape: Zon Khas Gunung Jerai, zones: { 2026-01-01: KDH07 } }
+  - { id: MY-KDH-KOTA-SETAR, name: Kota Setar, state: Kedah, shape: Kota Setar, zones: { 2026-01-01: KDH01 } }
+  - { id: MY-KDH-KUALA-MUDA, name: Kuala Muda, state: Kedah, shape: Kuala Muda, zones: { 2026-01-01: KDH02 } }
+  - { id: MY-KDH-KUBANG-PASU, name: Kubang Pasu, state: Kedah, shape: Kubang Pasu, zones: { 2026-01-01: KDH01 } }
+  - { id: MY-KDH-KULIM, name: Kulim, state: Kedah, shape: Kulim, zones: { 2026-01-01: KDH05 } }
+  - { id: MY-KDH-LANGKAWI, name: Langkawi, state: Kedah, shape: Langkawi, zones: { 2026-01-01: KDH06 } }
+  - { id: MY-KDH-PADANG-TERAP, name: Padang Terap, state: Kedah, shape: Padang Terap, zones: { 2026-01-01: KDH03 } }
+  - { id: MY-KDH-PENDANG, name: Pendang, state: Kedah, shape: Pendang, zones: { 2026-01-01: KDH02 } }
+  - { id: MY-KDH-POKOK-SENA, name: Pokok Sena, state: Kedah, shape: Pokok Sena, zones: { 2026-01-01: KDH01 } }
+  - { id: MY-KDH-SIK, name: Sik, state: Kedah, shape: Sik, zones: { 2026-01-01: KDH03 } }
+  - { id: MY-KDH-YAN, name: Yan, state: Kedah, shape: Yan, zones: { 2026-01-01: KDH02 } }
+
+  # Kelantan
+  - { id: MY-KTN-BACHOK, name: Bachok, state: Kelantan, shape: Bachok, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-GUA-MUSANG, name: Gua Musang, state: Kelantan, shape: Gua Musang, zones: { 2026-01-01: KTN02 } }
+  - { id: MY-KTN-JELI, name: Jeli, state: Kelantan, shape: Jeli, zones: { 2026-01-01: KTN02 } }
+  - { id: MY-KTN-KOTA-BHARU, name: Kota Bharu, state: Kelantan, shape: Kota Bharu, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-KUALA-KRAI, name: Kuala Krai, state: Kelantan, shape: Kuala Krai, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-MACHANG, name: Machang, state: Kelantan, shape: Machang, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-PASIR-MAS, name: Pasir Mas, state: Kelantan, shape: Pasir Mas, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-PASIR-PUTEH, name: Pasir Puteh, state: Kelantan, shape: Pasir Puteh, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-TANAH-MERAH, name: Tanah Merah, state: Kelantan, shape: Tanah Merah, zones: { 2026-01-01: KTN01 } }
+  - { id: MY-KTN-TUMPAT, name: Tumpat, state: Kelantan, shape: Tumpat, zones: { 2026-01-01: KTN01 } }
+
+  # Melaka
+  - { id: MY-MLK-ALOR-GAJAH, name: Alor Gajah, state: Melaka, shape: Alor Gajah, zones: { 2026-01-01: MLK01 } }
+  - { id: MY-MLK-JASIN, name: Jasin, state: Melaka, shape: Jasin, zones: { 2026-01-01: MLK01 } }
+  - { id: MY-MLK-MELAKA-TENGAH, name: Melaka Tengah, state: Melaka, shape: Melaka Tengah, zones: { 2026-01-01: MLK01 } }
+
+  # Negeri Sembilan
+  - { id: MY-NGS-JELEBU, name: Jelebu, state: Negeri Sembilan, shape: Jelebu, zones: { 2026-01-01: NGS02 } }
+  - { id: MY-NGS-JEMPOL, name: Jempol, state: Negeri Sembilan, shape: Jempol, zones: { 2026-01-01: NGS01 } }
+  - { id: MY-NGS-KUALA-PILAH, name: Kuala Pilah, state: Negeri Sembilan, shape: Kuala Pilah, zones: { 2026-01-01: NGS02 } }
+  - { id: MY-NGS-PORT-DICKSON, name: Port Dickson, state: Negeri Sembilan, shape: Port Dickson, zones: { 2026-01-01: NGS03 } }
+  - { id: MY-NGS-REMBAU, name: Rembau, state: Negeri Sembilan, shape: Rembau, zones: { 2026-01-01: NGS02 } }
+  - { id: MY-NGS-SEREMBAN, name: Seremban, state: Negeri Sembilan, shape: Seremban, zones: { 2026-01-01: NGS03 } }
+  - { id: MY-NGS-TAMPIN, name: Tampin, state: Negeri Sembilan, shape: Tampin, zones: { 2026-01-01: NGS01 } }
+
+  # Pahang
+  - { id: MY-PHG-BENTONG, name: Bentong, state: Pahang, shape: Bentong, zones: { 2026-01-01: PHG04 } }
+  - { id: MY-PHG-BERA, name: Bera, state: Pahang, shape: Bera, zones: { 2026-01-01: PHG03 } }
+  - { id: MY-PHG-BUKIT-FRASER, name: Bukit Fraser, state: Pahang, shape: Zon Khas Bukit Fraser, zones: { 2026-01-01: PHG06 } }
+  - { id: MY-PHG-BUKIT-TINGGI, name: Bukit Tinggi, state: Pahang, shape: Zon Khas Bukit Tinggi, zones: { 2026-01-01: PHG05 } }
+  - { id: MY-PHG-CAMERON-HIGHLANDS, name: Cameron Highlands, state: Pahang, shape: Cameron Highlands, zones: { 2026-01-01: PHG06 } }
+  - { id: MY-PHG-GENTING-HIGHLANDS, name: Genting Highlands, state: Pahang, shape: Zon Khas Genting Highlands, zones: { 2026-01-01: PHG06 } }
+  - { id: MY-PHG-GENTING-SEMPAH, name: Genting Sempah, state: Pahang, shape: Zon Khas Genting Sempah, zones: { 2026-01-01: PHG05 } }
+  - { id: MY-PHG-JANDA-BAIK, name: Janda Baik, state: Pahang, shape: Zon Khas Janda Baik, zones: { 2026-01-01: PHG05 } }
+  - { id: MY-PHG-JERANTUT, name: Jerantut, state: Pahang, shape: Jerantut, zones: { 2026-01-01: PHG03 } }
+  - { id: MY-PHG-KUANTAN, name: Kuantan, state: Pahang, shape: Kuantan, zones: { 2026-01-01: PHG02 } }
+  - { id: MY-PHG-LIPIS, name: Lipis, state: Pahang, shape: Lipis, zones: { 2026-01-01: PHG04 } }
+  - { id: MY-PHG-MARAN, name: Maran, state: Pahang, shape: Maran, zones: { 2026-01-01: PHG03 } }
+  - { id: MY-PHG-MUADZAM-SHAH, name: Muadzam Shah, state: Pahang, shape: Rompin, zones: { 2026-01-01: PHG02 } }
+  - { id: MY-PHG-PEKAN, name: Pekan, state: Pahang, shape: Pekan, zones: { 2026-01-01: PHG02 } }
+  - { id: MY-PHG-PULAU-TIOMAN, name: Pulau Tioman, state: Pahang, shape: Pulau Tioman, zones: { 2026-01-01: PHG01 } }
+  - { id: MY-PHG-RAUB, name: Raub, state: Pahang, shape: Raub, zones: { 2026-01-01: PHG04 } }
+  - { id: MY-PHG-ROMPIN, name: Rompin, state: Pahang, shape: Rompin (Zon Khas), zones: { 2026-01-01: PHG07 } }
+  - { id: MY-PHG-TEMERLOH, name: Temerloh, state: Pahang, shape: Temerloh, zones: { 2026-01-01: PHG03 } }
+
+  # Perak
+  - { id: MY-PRK-BAGAN-DATUK, name: Bagan Datuk, state: Perak, shape: Bagan Datuk, zones: { 2026-01-01: PRK05 } }
+  - { id: MY-PRK-BATANG-PADANG, name: Batang Padang, state: Perak, shape: Batang Padang, zones: { 2026-01-01: PRK01 } }
+  - { id: MY-PRK-BELUM-TEMENGOR, name: Belum dan Temengor, state: Perak, shape: Belum dan Temengor, zones: { 2026-01-01: PRK04 } }
+  - { id: MY-PRK-BUKIT-LARUT, name: Bukit Larut, state: Perak, shape: Zon Khas Bukit Larut, zones: { 2026-01-01: PRK07 } }
+  - { id: MY-PRK-HILIR-PERAK, name: Hilir Perak, state: Perak, shape: Hilir Perak, zones: { 2026-01-01: PRK05 } }
+  - { id: MY-PRK-HULU-PERAK, name: Hulu Perak, state: Perak, shape: Hulu Perak, zones: { 2026-01-01: PRK03 } }
+  - { id: MY-PRK-KAMPAR, name: Kampar, state: Perak, shape: Kampar, zones: { 2026-01-01: PRK02 } }
+  - { id: MY-PRK-KERIAN, name: Kerian, state: Perak, shape: Kerian, zones: { 2026-01-01: PRK06 } }
+  - { id: MY-PRK-KINTA, name: Kinta, state: Perak, shape: Kinta, zones: { 2026-01-01: PRK02 } }
+  - { id: MY-PRK-KUALA-KANGSAR, name: Kuala Kangsar, state: Perak, shape: Kuala Kangsar, zones: { 2026-01-01: PRK02 } }
+  - { id: MY-PRK-LARUT-MATANG, name: Larut dan Matang, state: Perak, shape: Larut dan Matang, zones: { 2026-01-01: PRK06 } }
+  - { id: MY-PRK-MANJUNG, name: Manjung, state: Perak, shape: Manjung, zones: { 2026-01-01: PRK05 } }
+  - { id: MY-PRK-MUALLIM, name: Muallim, state: Perak, shape: Muallim, zones: { 2026-01-01: PRK01 } }
+  - { id: MY-PRK-PERAK-TENGAH, name: Perak Tengah, state: Perak, shape: Perak Tengah, zones: { 2026-01-01: PRK05 } }
+
+  # Perlis
+  - { id: MY-PLS-PERLIS, name: Perlis, state: Perlis, shape: Perlis, zones: { 2026-01-01: PLS01 } }
+
+  # Pulau Pinang
+  - { id: MY-PNG-BARAT-DAYA, name: Barat Daya, state: Pulau Pinang, shape: Barat Daya, zones: { 2026-01-01: PNG01 } }
+  - { id: MY-PNG-BUKIT-BENDERA, name: Bukit Bendera, state: Pulau Pinang, shape: Zon Khas Bukit Bendera, zones: { 2026-01-01: MFPNG02 } }
+  - { id: MY-PNG-SEBERANG-PERAI-SELATAN, name: Seberang Perai Selatan, state: Pulau Pinang, shape: Seberang Perai Selatan, zones: { 2026-01-01: PNG01 } }
+  - { id: MY-PNG-SEBERANG-PERAI-TENGAH, name: Seberang Perai Tengah, state: Pulau Pinang, shape: Seberang Perai Tengah, zones: { 2026-01-01: PNG01 } }
+  - { id: MY-PNG-SEBERANG-PERAI-UTARA, name: Seberang Perai Utara, state: Pulau Pinang, shape: Seberang Perai Utara, zones: { 2026-01-01: PNG01 } }
+  - { id: MY-PNG-TIMUR-LAUT, name: Timur Laut, state: Pulau Pinang, shape: Timur Laut, zones: { 2026-01-01: PNG01 } }
+
+  # Sabah
+  - { id: MY-SBH-BEAUFORT, name: Beaufort, state: Sabah, shape: Beaufort, zones: { 2026-01-01: SBH09 } }
+  - { id: MY-SBH-BELURAN, name: Beluran, state: Sabah, shape: Beluran, zones: { 2026-01-01: SBH02 } }
+  - { id: MY-SBH-GUNUNG-KINABALU, name: Gunung Kinabalu, state: Sabah, shape: Zon Khas Gunung Kinabalu, zones: { 2026-01-01: SBH06 } }
+  - { id: MY-SBH-KALABAKAN, name: Kalabakan, state: Sabah, shape: Kalabakan, zones: { 2026-01-01: SBH04 } }
+  - { id: MY-SBH-KENINGAU, name: Keningau, state: Sabah, shape: Keningau, zones: { 2026-01-01: SBH08 } }
+  - { id: MY-SBH-KINABATANGAN, name: Kinabatangan, state: Sabah, shape: Kinabatangan, zones: { 2026-01-01: SBH02 } }
+  - { id: MY-SBH-KOTA-BELUD, name: Kota Belud, state: Sabah, shape: Kota Belud, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-KOTA-KINABALU, name: Kota Kinabalu, state: Sabah, shape: Kota Kinabalu, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-KOTA-MARUDU, name: Kota Marudu, state: Sabah, shape: Kota Marudu, zones: { 2026-01-01: SBH05 } }
+  - { id: MY-SBH-KUALA-PENYU, name: Kuala Penyu, state: Sabah, shape: Kuala Penyu, zones: { 2026-01-01: SBH09 } }
+  - { id: MY-SBH-KUDAT, name: Kudat, state: Sabah, shape: Kudat, zones: { 2026-01-01: SBH05 } }
+  - { id: MY-SBH-KUNAK, name: Kunak, state: Sabah, shape: Kunak, zones: { 2026-01-01: SBH03 } }
+  - { id: MY-SBH-LAHAD-DATU, name: Lahad Datu, state: Sabah, shape: Lahad Datu, zones: { 2026-01-01: SBH03 } }
+  - { id: MY-SBH-NABAWAN, name: Nabawan, state: Sabah, shape: Nabawan / Persiangan, zones: { 2026-01-01: SBH08 } }
+  - { id: MY-SBH-PAPAR, name: Papar, state: Sabah, shape: Papar, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-PENAMPANG, name: Penampang, state: Sabah, shape: Penampang, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-PITAS, name: Pitas, state: Sabah, shape: Pitas, zones: { 2026-01-01: SBH05 } }
+  - { id: MY-SBH-PUTATAN, name: Putatan, state: Sabah, shape: Putatan, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-RANAU, name: Ranau, state: Sabah, shape: Ranau, zones: { 2026-01-01: SBH07 } }
+  - { id: MY-SBH-SANDAKAN, name: Sandakan, state: Sabah, shape: Sandakan, zones: { 2026-01-01: SBH01 } }
+  - { id: MY-SBH-SEMPORNA, name: Semporna, state: Sabah, shape: Semporna, zones: { 2026-01-01: SBH03 } }
+  - { id: MY-SBH-SIPITANG, name: Sipitang, state: Sabah, shape: Sipitang, zones: { 2026-01-01: SBH09 } }
+  - { id: MY-SBH-TAMBUNAN, name: Tambunan, state: Sabah, shape: Tambunan, zones: { 2026-01-01: SBH08 } }
+  - { id: MY-SBH-TAWAU, name: Tawau, state: Sabah, shape: Tawau, zones: { 2026-01-01: SBH04 } }
+  - { id: MY-SBH-TELUPID, name: Telupid, state: Sabah, shape: Telupid, zones: { 2026-01-01: SBH02 } }
+  - { id: MY-SBH-TENOM, name: Tenom, state: Sabah, shape: Tenom, zones: { 2026-01-01: SBH09 } }
+  - { id: MY-SBH-TONGOD, name: Tongod, state: Sabah, shape: Tongod, zones: { 2026-01-01: SBH02 } }
+  - { id: MY-SBH-TUARAN, name: Tuaran, state: Sabah, shape: Tuaran, zones: { 2026-01-01: SBH07 } }
+
+  # Sarawak
+  - { id: MY-SWK-ASAJAYA, name: Asajaya, state: Sarawak, shape: Asajaya, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-BAKELALAN, name: "Ba'kelalan", state: Sarawak, shape: "Ba'kelalan", zones: { 2026-01-01: SWK01, 2027-01-01: MFSWK01 } }
+  - { id: MY-SWK-BARIO, name: Bario, state: Sarawak, shape: Bario, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK01 } }
+  - { id: MY-SWK-BAU, name: Bau, state: Sarawak, shape: Bau, zones: { 2026-01-01: SWK08 } }
+  - { id: MY-SWK-BELAGA, name: Belaga, state: Sarawak, shape: Belaga, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK04 } }
+  - { id: MY-SWK-BELURU, name: Beluru, state: Sarawak, shape: Beluru, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
+  - { id: MY-SWK-BETONG, name: Betong, state: Sarawak, shape: Betong, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-BINTULU, name: Bintulu, state: Sarawak, shape: Bintulu, zones: { 2026-01-01: SWK03 } }
+  - { id: MY-SWK-BUKIT-MABONG, name: Bukit Mabong, state: Sarawak, shape: Bukit Mabong, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK07 } }
+  - { id: MY-SWK-DALAT, name: Dalat, state: Sarawak, shape: Dalat, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-DARO, name: Daro, state: Sarawak, shape: Daro, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-GEDONG, name: Gedong, state: Sarawak, shape: Gedong, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-IGAN, name: Igan, state: Sarawak, shape: Igan, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-JULAU, name: Julau, state: Sarawak, shape: Julau, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-KABONG, name: Kabong, state: Sarawak, shape: Kabong, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-KAMPUNG-PATARIKAN, name: Kampung Patarikan, state: Sarawak, shape: Zon Khas Kampung Patarikan, zones: { 2026-01-01: SWK09 } }
+  - { id: MY-SWK-KANOWIT, name: Kanowit, state: Sarawak, shape: Kanowit, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-KAPIT, name: Kapit, state: Sarawak, shape: Kapit, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK07 } }
+  - { id: MY-SWK-KOTA-PADAWAN, name: Kota Padawan, state: Sarawak, shape: Kota Padawan, zones: { 2026-01-01: SWK07, 2027-01-01: SWK08 } }
+  - { id: MY-SWK-KUCHING, name: Kuching, state: Sarawak, shape: Kuching, zones: { 2026-01-01: SWK08 } }
+  - { id: MY-SWK-LAWAS, name: Lawas, state: Sarawak, shape: Lawas, zones: { 2026-01-01: SWK01 } }
+  - { id: MY-SWK-LIMBANG, name: Limbang, state: Sarawak, shape: Limbang, zones: { 2026-01-01: SWK01 } }
+  - { id: MY-SWK-LINGGA, name: Lingga, state: Sarawak, shape: Lingga, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-LONG-BUSANG, name: Long Busang, state: Sarawak, shape: Long Busang, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK04 } }
+  - { id: MY-SWK-LUBOK-ANTU, name: Lubok Antu, state: Sarawak, shape: Lubok Antu, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-LUNDU, name: Lundu, state: Sarawak, shape: Lundu, zones: { 2026-01-01: SWK08 } }
+  - { id: MY-SWK-MALUDAM, name: Maludam, state: Sarawak, shape: Maludam, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-MARUDI, name: Marudi, state: Sarawak, shape: Marudi, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
+  - { id: MY-SWK-MATU, name: Matu, state: Sarawak, shape: Matu, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-MERADONG, name: Meradong, state: Sarawak, shape: Maradong, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-MERAPOK, name: Merapok, state: Sarawak, shape: Merapok, zones: { 2026-01-01: SWK01, 2027-01-01: SWK09 } }
+  - { id: MY-SWK-MIRI, name: Miri, state: Sarawak, shape: Miri, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
+  - { id: MY-SWK-MUKAH, name: Mukah, state: Sarawak, shape: Mukah, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-PAKAN, name: Pakan, state: Sarawak, shape: Pakan, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-PANTU, name: Pantu, state: Sarawak, shape: Pantu, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-PUSA, name: Pusa, state: Sarawak, shape: Pusa, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-SAMARAHAN, name: Samarahan, state: Sarawak, shape: Samarahan, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-SARATOK, name: Saratok, state: Sarawak, shape: Saratok, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-SARIKEI, name: Sarikei, state: Sarawak, shape: Sarikei, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-SEBAUH, name: Sebauh, state: Sarawak, shape: Sebauh, zones: { 2026-01-01: SWK03 } }
+  - { id: MY-SWK-SEBUYAU, name: Sebuyau, state: Sarawak, shape: Sebuyau, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-SELANGAU, name: Selangau, state: Sarawak, shape: Selangau, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-SERIAN, name: Serian, state: Sarawak, shape: Serian, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-SIBU, name: Sibu, state: Sarawak, shape: Sibu, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-SIMUNJAN, name: Simunjan, state: Sarawak, shape: Simunjan, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-SONG, name: Song, state: Sarawak, shape: Song, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK07 } }
+  - { id: MY-SWK-SRI-AMAN, name: Sri Aman, state: Sarawak, shape: Sri Aman, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-SUBIS, name: Subis, state: Sarawak, shape: Subis, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
+  - { id: MY-SWK-TANJUNG-MANIS, name: Tanjung Manis, state: Sarawak, shape: Tanjung Manis, zones: { 2026-01-01: SWK05 } }
+  - { id: MY-SWK-TATAU, name: Tatau, state: Sarawak, shape: Tatau, zones: { 2026-01-01: SWK03 } }
+  - { id: MY-SWK-TEBEDU, name: Tebedu, state: Sarawak, shape: Tebedu, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-TELANG-USAN, name: Telang Usan, state: Sarawak, shape: Telang Usan, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
+
+  # Selangor
+  - { id: MY-SGR-GOMBAK, name: Gombak, state: Selangor, shape: Gombak, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR02 } }
+  - { id: MY-SGR-HULU-LANGAT, name: Hulu Langat, state: Selangor, shape: Ulu Langat, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR04 } }
+  - { id: MY-SGR-HULU-SELANGOR, name: Hulu Selangor, state: Selangor, shape: Ulu Selangor, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR01 } }
+  - { id: MY-SGR-KLANG, name: Klang, state: Selangor, shape: Klang, zones: { 2026-01-01: SGR03, 2027-01-01: MFSGR08 } }
+  - { id: MY-SGR-KUALA-LANGAT, name: Kuala Langat, state: Selangor, shape: Kuala Langat, zones: { 2026-01-01: SGR03, 2027-01-01: MFSGR09 } }
+  - { id: MY-SGR-KUALA-SELANGOR, name: Kuala Selangor, state: Selangor, shape: Kuala Selangor, zones: { 2026-01-01: SGR02, 2027-01-01: MFSGR07 } }
+  - { id: MY-SGR-PETALING, name: Petaling, state: Selangor, shape: Petaling, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR03 } }
+  - { id: MY-SGR-SABAK-BERNAM, name: Sabak Bernam, state: Selangor, shape: Sabak Bernam, zones: { 2026-01-01: SGR02, 2027-01-01: MFSGR06 } }
+  - { id: MY-SGR-SEPANG, name: Sepang, state: Selangor, shape: Sepang, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR05 } }
+
+  # Terengganu
+  - { id: MY-TRG-BESUT, name: Besut, state: Terengganu, shape: Besut, zones: { 2026-01-01: TRG02 } }
+  - { id: MY-TRG-DUNGUN, name: Dungun, state: Terengganu, shape: Dungun, zones: { 2026-01-01: TRG04 } }
+  - { id: MY-TRG-HULU-TERENGGANU, name: Hulu Terengganu, state: Terengganu, shape: Hulu Terengganu, zones: { 2026-01-01: TRG03 } }
+  - { id: MY-TRG-KEMAMAN, name: Kemaman, state: Terengganu, shape: Kemaman, zones: { 2026-01-01: TRG04 } }
+  - { id: MY-TRG-KUALA-NERUS, name: Kuala Nerus, state: Terengganu, shape: Kuala Nerus, zones: { 2026-01-01: TRG01 } }
+  - { id: MY-TRG-KUALA-TERENGGANU, name: Kuala Terengganu, state: Terengganu, shape: Kuala Terengganu, zones: { 2026-01-01: TRG01 } }
+  - { id: MY-TRG-MARANG, name: Marang, state: Terengganu, shape: Marang, zones: { 2026-01-01: TRG01 } }
+  - { id: MY-TRG-SETIU, name: Setiu, state: Terengganu, shape: Setiu, zones: { 2026-01-01: TRG02 } }
+
+  # W.P. Kuala Lumpur
+  - { id: MY-WLY-KUALA-LUMPUR, name: Kuala Lumpur, state: W.P. Kuala Lumpur, shape: Kuala Lumpur, zones: { 2026-01-01: WLY01 } }
+  - { id: MY-WLY-PUTRAJAYA, name: Putrajaya, state: W.P. Putrajaya, shape: Putrajaya, zones: { 2026-01-01: WLY01 } }
+
+  # W.P. Labuan
+  - { id: MY-WLY-LABUAN, name: Labuan, state: W.P. Labuan, shape: Labuan, zones: { 2026-01-01: WLY02 } }

@@ -1,0 +1,33 @@
+name: Check areas
+
+# The area table (data/areas/): IDs stay permanent, times match what the apps
+# show, and the run's summary lists the areas whose times change.
+on:
+  pull_request:
+    paths:
+      - 'data/areas/**'
+      - 'data/prayer-times/MY/**'
+      - 'data/geojson/MY-*'
+      - 'data/mappings/MY-*'
+      - 'data/zones/MY.yaml'
+      - 'data/countries.yaml'
+      - 'scripts/build_areas.py'
+      - 'scripts/check_areas.py'
+      - '.github/workflows/check_areas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  areas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml
+      - run: python3 scripts/check_areas.py --base origin/main
