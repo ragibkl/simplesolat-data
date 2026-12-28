@@ -740,8 +740,8 @@ zones:
   # the places were in; 01B and 07B are the parts of zones 1 and 7 that came
   # from a different one, with the same times as 01 and 07 from 2027. Move the
   # apps' map to 01 and 07 in January. Hidden from zone lists until then.
-  # dhuha_from: the Dhuha in the zone's files isn't the mufti's (he publishes
-  # none); build_areas.py leaves it out of the areas.
+  # area_dhuha_after_syuruk: the zone's files have JAKIM's Dhuha, so the apps
+  # show no change; build_areas.py gives the areas the mufti's instead.
 
   - code: MFSWK01
     country: MY
@@ -765,7 +765,7 @@ zones:
     location: Merapok
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    dhuha_from: JAKIM
+    area_dhuha_after_syuruk: 28
     hidden: true
 
   - code: MFSWK04
@@ -782,7 +782,7 @@ zones:
     location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    dhuha_from: JAKIM
+    area_dhuha_after_syuruk: 28
     hidden: true
 
   - code: MFSWK07
@@ -807,7 +807,7 @@ zones:
     location: Kota Padawan
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
-    dhuha_from: JAKIM
+    area_dhuha_after_syuruk: 28
     hidden: true
 
   # The mufti's other zones have a JAKIM zone's times. Only the areas

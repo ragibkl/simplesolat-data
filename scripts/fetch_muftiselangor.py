@@ -6,7 +6,8 @@ Selangor (JMNS) and write them as zones MFSGR01-09.
 From 2027 the mufti publishes one timetable per district instead of three
 zones (JAKIM's SGR01-03). Each district PDF has one page per month with the
 columns HARI, day, Hijri day, IMSAK, SUBUH, SYURUQ, ZOHOR, ASAR, MAGHRIB,
-ISYA'. There is no Dhuha column, so these zones have no dhuha.
+ISYA'. Dhuha isn't a column but a note at the foot of every page ("Awal waktu
+Dhuha: 25 minit selepas terbit matahari (Syuruq)"), read from there.
 
 Before 2027 each district zone gets a copy of the JAKIM zone it belonged to
 (the `legacy` section of sources.yaml), so the map can point at the district
@@ -41,6 +42,7 @@ FIELDS = ["imsak", "fajr", "syuruk", "dhuhr", "asr", "maghrib", "isha"]
 # the 2027 ones print 24-hour times. Zohor is never before 12:00 in Malaysia.
 PM_FIELDS = {"dhuhr", "asr", "maghrib", "isha"}
 TIME = re.compile(r"^(\d{1,2}):(\d{2})$")
+DHUHA_NOTE = re.compile(r"Dhuha:\s*(\d+) minit selepas terbit matahari")
 
 
 def download(url, path):
@@ -64,6 +66,19 @@ def to_24h(field, text):
     if field in PM_FIELDS and h < 12:
         h += 12
     return f"{h:02d}:{mi:02d}"
+
+
+def with_dhuha(entry, minutes):
+    """The entry with Dhuha `minutes` after syuruk, in the usual place."""
+    h, m = map(int, entry["syuruk"].split(":"))
+    dhuha = f"{(h * 60 + m + minutes) // 60:02d}:{(m + minutes) % 60:02d}"
+    result = {}
+    for key, value in entry.items():
+        if key != "dhuha":
+            result[key] = value
+        if key == "syuruk":
+            result["dhuha"] = dhuha
+    return result
 
 
 def parse_pdf(path, year, district):
@@ -102,7 +117,10 @@ def parse_pdf(path, year, district):
             times = [e[f] for f in FIELDS]
             if any(a >= b for a, b in zip(times, times[1:])):
                 raise ValueError(f"{path}: {e['date']} times not in order: {times}")
-        months[month] = [entries[d] for d in sorted(entries)]
+        note = DHUHA_NOTE.search(text)
+        if not note:
+            raise ValueError(f"{path}: {m.group(1)} has no Dhuha note")
+        months[month] = [with_dhuha(entries[d], int(note.group(1))) for d in sorted(entries)]
     if sorted(months) != list(range(1, 13)):
         raise ValueError(f"{path}: months found {sorted(months)}, expected 1-12")
     return months
