@@ -432,10 +432,6 @@ zones:
     state: Sarawak
     location: Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu
     timezone: Asia/Kuala_Lumpur
-    # Smaller from 2027: the rest went to MFSWK zones.
-    renamed:
-      - from: "2027-01-01"
-        location: Sebauh, Pandan, Bintulu, Tatau
     shapes:
       - Belaga
       - Bintulu
@@ -448,10 +444,6 @@ zones:
     state: Sarawak
     location: Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit
     timezone: Asia/Kuala_Lumpur
-    # Smaller from 2027: the rest went to MFSWK zones.
-    renamed:
-      - from: "2027-01-01"
-        location: Balingian, Mukah, Oya, Dalat, Igan, Selangau, Kanowit, Sibu
     shapes:
       - Dalat
       - Kanowit
