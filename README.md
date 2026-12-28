@@ -259,6 +259,8 @@ This repo mirrors authorities that give **specific per-zone, per-day** prayer ti
 
 ## Caching recommendations
 
+Servers that cache a lot of this data can poll `version.json` (about 60 bytes) and reload when it changes: `lists` covers countries, zones, areas, methods, maps and mappings; `times` covers the prayer times. It's built by `scripts/build_version.py`. For a few files, as in an app, checking their ETags is enough.
+
 | Data | Cache duration | Invalidation |
 |------|---------------|-------------|
 | countries.yaml | 1 month | Refetch monthly |

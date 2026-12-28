@@ -1,9 +1,9 @@
 # Netlify serves data/ (the CDN apps use). The whole-country monthly files are
 # generated from the per-zone files at deploy, not committed; so are the areas'
-# files (data/areas/).
+# files (data/areas/) and version.json.
 [build]
   publish = "data"
-  command = "python3 scripts/build_areas.py && python3 scripts/build_country_files.py"
+  command = "python3 scripts/build_areas.py && python3 scripts/build_version.py && python3 scripts/build_country_files.py"
   # Each production deploy costs credits: skip it unless the served data (or
   # how it's built) changed. Exit 0 = nothing to deploy.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- data/ scripts/build_areas.py scripts/build_country_files.py netlify.toml"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- data/ scripts/build_areas.py scripts/build_version.py scripts/build_country_files.py netlify.toml"

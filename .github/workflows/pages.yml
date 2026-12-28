@@ -6,6 +6,7 @@ on:
     paths:
       - 'data/**'
       - 'scripts/build_areas.py'
+      - 'scripts/build_version.py'
       - 'scripts/build_country_files.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -30,10 +31,11 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
-      - name: Build areas and whole-country monthly files
+      - name: Build areas, version and whole-country monthly files
         run: |
           pip install pyyaml
           python3 scripts/build_areas.py
+          python3 scripts/build_version.py
           python3 scripts/build_country_files.py
 
       - uses: actions/upload-pages-artifact@v5
