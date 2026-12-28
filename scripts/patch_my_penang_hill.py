@@ -24,7 +24,7 @@ from patch_my_zones import circle  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'Zon Khas Bukit Bendera'
-LAT, LNG, RADIUS_KM = 5.4222, 100.2598, 1.63
+LAT, LNG, RADIUS_KM = 5.4235, 100.2600, 1.7
 DISTRICTS = ['Timur Laut', 'Barat Daya']
 
 

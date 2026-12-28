@@ -204,6 +204,7 @@ points:
   - { zone: MFPNG02, lat: 5.4156, lng: 100.2597, note: "Penang Hill, Kopi Hutan" }
   - { zone: MFPNG02, lat: 5.4271, lng: 100.2524, note: "Penang Hill, Western Hill" }
   - { zone: MFPNG02, lat: 5.4112, lng: 100.2510, note: "Penang Hill, Tiger Hill" }
+  - { zone: MFPNG02, lat: 5.4314, lng: 100.2725, note: "Penang Hill, far end of the Crag Hotel" }
   - { zone: PNG01, lat: 5.4158, lng: 100.2738, note: "Penang Hill, middle station" }
   - { zone: PNG01, lat: 5.4088, lng: 100.2771, note: "Penang Hill, lower station" }
   - { zone: PNG01, lat: 5.4010, lng: 100.2780, note: Air Itam }
