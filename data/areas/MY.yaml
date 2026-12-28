@@ -147,57 +147,57 @@ areas:
   - { id: MY-SBH-TUARAN, name: Tuaran, state: Sabah, shape: Tuaran, zones: { 2026-01-01: SBH07 } }
 
   # Sarawak
-  - { id: MY-SWK-ASAJAYA, name: Asajaya, state: Sarawak, shape: Asajaya, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-ASAJAYA, name: Asajaya, state: Sarawak, shape: Asajaya, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
   - { id: MY-SWK-BAKELALAN, name: "Ba'kelalan", state: Sarawak, shape: "Ba'kelalan", zones: { 2026-01-01: SWK01, 2027-01-01: MFSWK01 } }
   - { id: MY-SWK-BARIO, name: Bario, state: Sarawak, shape: Bario, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK01 } }
-  - { id: MY-SWK-BAU, name: Bau, state: Sarawak, shape: Bau, zones: { 2026-01-01: SWK08 } }
+  - { id: MY-SWK-BAU, name: Bau, state: Sarawak, shape: Bau, zones: { 2026-01-01: SWK08, 2027-01-01: MFSWK12 } }
   - { id: MY-SWK-BELAGA, name: Belaga, state: Sarawak, shape: Belaga, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK04 } }
   - { id: MY-SWK-BELURU, name: Beluru, state: Sarawak, shape: Beluru, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
-  - { id: MY-SWK-BETONG, name: Betong, state: Sarawak, shape: Betong, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-BINTULU, name: Bintulu, state: Sarawak, shape: Bintulu, zones: { 2026-01-01: SWK03 } }
+  - { id: MY-SWK-BETONG, name: Betong, state: Sarawak, shape: Betong, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-BINTULU, name: Bintulu, state: Sarawak, shape: Bintulu, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK06 } }
   - { id: MY-SWK-BUKIT-MABONG, name: Bukit Mabong, state: Sarawak, shape: Bukit Mabong, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK07 } }
-  - { id: MY-SWK-DALAT, name: Dalat, state: Sarawak, shape: Dalat, zones: { 2026-01-01: SWK04 } }
-  - { id: MY-SWK-DARO, name: Daro, state: Sarawak, shape: Daro, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-GEDONG, name: Gedong, state: Sarawak, shape: Gedong, zones: { 2026-01-01: SWK07 } }
-  - { id: MY-SWK-IGAN, name: Igan, state: Sarawak, shape: Igan, zones: { 2026-01-01: SWK04 } }
-  - { id: MY-SWK-JULAU, name: Julau, state: Sarawak, shape: Julau, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-KABONG, name: Kabong, state: Sarawak, shape: Kabong, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-KAMPUNG-PATARIKAN, name: Kampung Patarikan, state: Sarawak, shape: Zon Khas Kampung Patarikan, zones: { 2026-01-01: SWK09 } }
-  - { id: MY-SWK-KANOWIT, name: Kanowit, state: Sarawak, shape: Kanowit, zones: { 2026-01-01: SWK04 } }
+  - { id: MY-SWK-DALAT, name: Dalat, state: Sarawak, shape: Dalat, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
+  - { id: MY-SWK-DARO, name: Daro, state: Sarawak, shape: Daro, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-GEDONG, name: Gedong, state: Sarawak, shape: Gedong, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
+  - { id: MY-SWK-IGAN, name: Igan, state: Sarawak, shape: Igan, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
+  - { id: MY-SWK-JULAU, name: Julau, state: Sarawak, shape: Julau, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-KABONG, name: Kabong, state: Sarawak, shape: Kabong, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-KAMPUNG-PATARIKAN, name: Kampung Patarikan, state: Sarawak, shape: Zon Khas Kampung Patarikan, zones: { 2026-01-01: SWK09, 2027-01-01: MFSWK02 } }
+  - { id: MY-SWK-KANOWIT, name: Kanowit, state: Sarawak, shape: Kanowit, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
   - { id: MY-SWK-KAPIT, name: Kapit, state: Sarawak, shape: Kapit, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK07 } }
-  - { id: MY-SWK-KOTA-PADAWAN, name: Kota Padawan, state: Sarawak, shape: Kota Padawan, zones: { 2026-01-01: SWK07, 2027-01-01: SWK08 } }
-  - { id: MY-SWK-KUCHING, name: Kuching, state: Sarawak, shape: Kuching, zones: { 2026-01-01: SWK08 } }
-  - { id: MY-SWK-LAWAS, name: Lawas, state: Sarawak, shape: Lawas, zones: { 2026-01-01: SWK01 } }
-  - { id: MY-SWK-LIMBANG, name: Limbang, state: Sarawak, shape: Limbang, zones: { 2026-01-01: SWK01 } }
-  - { id: MY-SWK-LINGGA, name: Lingga, state: Sarawak, shape: Lingga, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-KOTA-PADAWAN, name: Kota Padawan, state: Sarawak, shape: Kota Padawan, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK12 } }
+  - { id: MY-SWK-KUCHING, name: Kuching, state: Sarawak, shape: Kuching, zones: { 2026-01-01: SWK08, 2027-01-01: MFSWK12 } }
+  - { id: MY-SWK-LAWAS, name: Lawas, state: Sarawak, shape: Lawas, zones: { 2026-01-01: SWK01, 2027-01-01: MFSWK03 } }
+  - { id: MY-SWK-LIMBANG, name: Limbang, state: Sarawak, shape: Limbang, zones: { 2026-01-01: SWK01, 2027-01-01: MFSWK03 } }
+  - { id: MY-SWK-LINGGA, name: Lingga, state: Sarawak, shape: Lingga, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
   - { id: MY-SWK-LONG-BUSANG, name: Long Busang, state: Sarawak, shape: Long Busang, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK04 } }
-  - { id: MY-SWK-LUBOK-ANTU, name: Lubok Antu, state: Sarawak, shape: Lubok Antu, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-LUNDU, name: Lundu, state: Sarawak, shape: Lundu, zones: { 2026-01-01: SWK08 } }
-  - { id: MY-SWK-MALUDAM, name: Maludam, state: Sarawak, shape: Maludam, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-LUBOK-ANTU, name: Lubok Antu, state: Sarawak, shape: Lubok Antu, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-LUNDU, name: Lundu, state: Sarawak, shape: Lundu, zones: { 2026-01-01: SWK08, 2027-01-01: MFSWK12 } }
+  - { id: MY-SWK-MALUDAM, name: Maludam, state: Sarawak, shape: Maludam, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
   - { id: MY-SWK-MARUDI, name: Marudi, state: Sarawak, shape: Marudi, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
-  - { id: MY-SWK-MATU, name: Matu, state: Sarawak, shape: Matu, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-MERADONG, name: Meradong, state: Sarawak, shape: Maradong, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-MERAPOK, name: Merapok, state: Sarawak, shape: Merapok, zones: { 2026-01-01: SWK01, 2027-01-01: SWK09 } }
+  - { id: MY-SWK-MATU, name: Matu, state: Sarawak, shape: Matu, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-MERADONG, name: Meradong, state: Sarawak, shape: Maradong, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-MERAPOK, name: Merapok, state: Sarawak, shape: Merapok, zones: { 2026-01-01: SWK01, 2027-01-01: MFSWK02 } }
   - { id: MY-SWK-MIRI, name: Miri, state: Sarawak, shape: Miri, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
-  - { id: MY-SWK-MUKAH, name: Mukah, state: Sarawak, shape: Mukah, zones: { 2026-01-01: SWK04 } }
-  - { id: MY-SWK-PAKAN, name: Pakan, state: Sarawak, shape: Pakan, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-PANTU, name: Pantu, state: Sarawak, shape: Pantu, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-PUSA, name: Pusa, state: Sarawak, shape: Pusa, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-SAMARAHAN, name: Samarahan, state: Sarawak, shape: Samarahan, zones: { 2026-01-01: SWK07 } }
-  - { id: MY-SWK-SARATOK, name: Saratok, state: Sarawak, shape: Saratok, zones: { 2026-01-01: SWK06 } }
-  - { id: MY-SWK-SARIKEI, name: Sarikei, state: Sarawak, shape: Sarikei, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-SEBAUH, name: Sebauh, state: Sarawak, shape: Sebauh, zones: { 2026-01-01: SWK03 } }
-  - { id: MY-SWK-SEBUYAU, name: Sebuyau, state: Sarawak, shape: Sebuyau, zones: { 2026-01-01: SWK07 } }
-  - { id: MY-SWK-SELANGAU, name: Selangau, state: Sarawak, shape: Selangau, zones: { 2026-01-01: SWK04 } }
-  - { id: MY-SWK-SERIAN, name: Serian, state: Sarawak, shape: Serian, zones: { 2026-01-01: SWK07 } }
-  - { id: MY-SWK-SIBU, name: Sibu, state: Sarawak, shape: Sibu, zones: { 2026-01-01: SWK04 } }
-  - { id: MY-SWK-SIMUNJAN, name: Simunjan, state: Sarawak, shape: Simunjan, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-MUKAH, name: Mukah, state: Sarawak, shape: Mukah, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
+  - { id: MY-SWK-PAKAN, name: Pakan, state: Sarawak, shape: Pakan, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-PANTU, name: Pantu, state: Sarawak, shape: Pantu, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-PUSA, name: Pusa, state: Sarawak, shape: Pusa, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-SAMARAHAN, name: Samarahan, state: Sarawak, shape: Samarahan, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
+  - { id: MY-SWK-SARATOK, name: Saratok, state: Sarawak, shape: Saratok, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
+  - { id: MY-SWK-SARIKEI, name: Sarikei, state: Sarawak, shape: Sarikei, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-SEBAUH, name: Sebauh, state: Sarawak, shape: Sebauh, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK06 } }
+  - { id: MY-SWK-SEBUYAU, name: Sebuyau, state: Sarawak, shape: Sebuyau, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
+  - { id: MY-SWK-SELANGAU, name: Selangau, state: Sarawak, shape: Selangau, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
+  - { id: MY-SWK-SERIAN, name: Serian, state: Sarawak, shape: Serian, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
+  - { id: MY-SWK-SIBU, name: Sibu, state: Sarawak, shape: Sibu, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK08 } }
+  - { id: MY-SWK-SIMUNJAN, name: Simunjan, state: Sarawak, shape: Simunjan, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
   - { id: MY-SWK-SONG, name: Song, state: Sarawak, shape: Song, zones: { 2026-01-01: SWK04, 2027-01-01: MFSWK07 } }
-  - { id: MY-SWK-SRI-AMAN, name: Sri Aman, state: Sarawak, shape: Sri Aman, zones: { 2026-01-01: SWK06 } }
+  - { id: MY-SWK-SRI-AMAN, name: Sri Aman, state: Sarawak, shape: Sri Aman, zones: { 2026-01-01: SWK06, 2027-01-01: MFSWK10 } }
   - { id: MY-SWK-SUBIS, name: Subis, state: Sarawak, shape: Subis, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
-  - { id: MY-SWK-TANJUNG-MANIS, name: Tanjung Manis, state: Sarawak, shape: Tanjung Manis, zones: { 2026-01-01: SWK05 } }
-  - { id: MY-SWK-TATAU, name: Tatau, state: Sarawak, shape: Tatau, zones: { 2026-01-01: SWK03 } }
-  - { id: MY-SWK-TEBEDU, name: Tebedu, state: Sarawak, shape: Tebedu, zones: { 2026-01-01: SWK07 } }
+  - { id: MY-SWK-TANJUNG-MANIS, name: Tanjung Manis, state: Sarawak, shape: Tanjung Manis, zones: { 2026-01-01: SWK05, 2027-01-01: MFSWK09 } }
+  - { id: MY-SWK-TATAU, name: Tatau, state: Sarawak, shape: Tatau, zones: { 2026-01-01: SWK03, 2027-01-01: MFSWK06 } }
+  - { id: MY-SWK-TEBEDU, name: Tebedu, state: Sarawak, shape: Tebedu, zones: { 2026-01-01: SWK07, 2027-01-01: MFSWK11 } }
   - { id: MY-SWK-TELANG-USAN, name: Telang Usan, state: Sarawak, shape: Telang Usan, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
 
   # Selangor

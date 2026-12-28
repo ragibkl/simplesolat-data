@@ -10,7 +10,8 @@ The table:
   exactly one area
 - every zone named exists, and has no gaps between months
 - every area has, on every published day, exactly the times the apps show
-  there now (through countries.yaml's mapping). Until the apps use the areas.
+  there now (through countries.yaml's mapping), apart from Dhuha where the
+  area's authority doesn't publish it. Until the apps use the areas.
 
 With --base (pull requests):
 - no ID that exists there has disappeared or moved to another shape
@@ -68,6 +69,8 @@ def check_table(cc, areas):
         built = area_months(a, zones)
         for month in sorted(zones.months(now) | set(built)):
             want, got = zones.read(now, month), built.get(month)
+            if want and got and len(want) == len(got):
+                want = [{k: v for k, v in w.items() if k != 'dhuha' or 'dhuha' in g} for w, g in zip(want, got)]
             if want != got:
                 what = 'missing' if got is None else 'new' if want is None else 'different'
                 problems.append(f"{a['id']} {month}: {what}, the apps show {now}")

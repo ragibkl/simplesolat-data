@@ -2,7 +2,8 @@
 """
 Fetch Sarawak's 2027 zones that JAKIM doesn't have yet from Jabatan Mufti
 Sarawak, and write them as zones MFSWK01, 04, 05 and 07 (the mufti's numbers),
-plus 01B and 07B, the parts of 1 and 7 that came from another JAKIM zone.
+plus 01B and 07B, the parts of 1 and 7 that came from another JAKIM zone. Also
+03, 06 and 08-11, which have a JAKIM zone's times, for the areas.
 
 Each zone PDF has one page per month, in order, with the columns day, Hijri
 day, weekday, Imsak, Subuh, Syuruk, Zohor, Asar, Maghrib, Isyak in 12-hour
@@ -10,8 +11,7 @@ times. There is no Dhuha column, so these zones have no dhuha,
 except zone 5, whose times are within a minute of JAKIM's SWK02: it has SWK02's. The zone number
 is on the first page.
 
-The mufti's other zones are the same as a JAKIM zone; the script checks that
-they still are. Details: sources/muftisarawak/sources.yaml. PDFs are cached in
+The script checks that the zones that were the same as a JAKIM zone still are. Details: sources/muftisarawak/sources.yaml. PDFs are cached in
 sources/muftisarawak/pdfs/ (not committed).
 
 Usage: python3 scripts/fetch_muftisarawak.py
