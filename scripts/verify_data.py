@@ -307,7 +307,8 @@ NO_SHAPE_OK = {
     # (SGR04-09: JAKIM's 2027 district zones, on the API's 2027 map; the apps
     # move to them in January.)
     # (SWK02: Mufti Sarawak's zone 5, MFSWK05, has replaced it.)
-    'MY': {'SWK02': 'replaced by MFSWK05'} | {f'SGR{i:02d}': 'not on the apps\' map yet (MFSGR districts until January)' for i in range(1, 10)},
+    'MY': {'SWK02': 'replaced by MFSWK05'}
+          | {f'MFSWK{i:02d}': 'only the areas use it' for i in (3, 6, 8, 9, 10, 11)} | {f'SGR{i:02d}': 'not on the apps\' map yet (MFSGR districts until January)' for i in range(1, 10)},
     # Awqaf areas with no published location (oil fields, a border-guard
     # post, small villages and valleys): places there take the nearest area.
     'AE': {z: 'location not published' for z in (

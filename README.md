@@ -232,7 +232,7 @@ Maps geojson shape property to zone code and state. Derived from zone files via 
 
 JAKIM's zone codes change meaning (`SGR02` is Kuala Selangor in 2026 and Gombak in 2027), so each shape on the apps' map also has a permanent ID, such as `MY-SWK-MIRI`. `data/areas/MY.yaml` lists them, and which zone's timetable each follows from which date. **An ID is never changed or reused.** When a district moves to another zone, only the table changes; when a district is split, the new part gets a new ID.
 
-`scripts/build_areas.py` writes `prayer-times/MY/<ID>/<YYYY-MM>.json` at deploy, in the same format as a zone's files. The apps don't use the areas yet, and the whole-country files don't include them. `scripts/check_areas.py` checks that the IDs are permanent and that every area has the times the apps show there; on pull requests it lists the areas whose times change, from when, and by how much.
+`scripts/build_areas.py` writes `prayer-times/MY/<ID>/<YYYY-MM>.json` at deploy, in the same format as a zone's files. From 2027 every Sarawak area follows Mufti Sarawak's own zones (`MFSWK01`-`12`), so its times are all his and there's no Dhuha, which he doesn't publish; the apps still show JAKIM's Dhuha there where they can. The apps don't use the areas yet, and the whole-country files don't include them. `scripts/check_areas.py` checks that the IDs are permanent and that every area has the times the apps show there (apart from Dhuha); on pull requests it lists the areas whose times change, from when, and by how much.
 
 ## Inclusion criteria
 

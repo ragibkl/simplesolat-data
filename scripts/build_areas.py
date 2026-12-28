@@ -7,7 +7,9 @@ Build each area's month files from the area table and the zones' files:
 
 An area's file has the same format as a zone's, with each day taken from the
 zone the table names for that date. A month is written only when every one of
-its days has a source.
+its days has a source. Dhuha that a zone borrows from another authority
+(`dhuha_from` in data/zones/<CC>.yaml) is left out: an area's times are all
+from the authority it names.
 
 Generated at deploy time, not committed: the zones' files are the source, so
 the two can't drift. Run it before build_country_files.py (which leaves the
@@ -48,6 +50,8 @@ class Zones:
     def __init__(self, cc, root=ROOT):
         self.dir = os.path.join(root, 'data', 'prayer-times', cc)
         self.cache = {}
+        with open(os.path.join(root, 'data', 'zones', f'{cc}.yaml')) as f:
+            self.borrowed_dhuha = {z['code'] for z in yaml.safe_load(f)['zones'] if z.get('dhuha_from')}
 
     def months(self, zone):
         folder = os.path.join(self.dir, zone)
@@ -79,7 +83,8 @@ def area_months(area, zones):
             if data is None:
                 complete = False
                 break
-            entries += [e for e in data if start <= e['date'] < end]
+            entries += [{k: v for k, v in e.items() if k != 'dhuha' or zone not in zones.borrowed_dhuha}
+                        for e in data if start <= e['date'] < end]
         if complete and entries:
             result[month] = entries
     return result
