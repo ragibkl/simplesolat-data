@@ -251,6 +251,16 @@ zones:
       - Seberang Perai Utara
       - Timur Laut
 
+  # Mufti Pulau Pinang's Syuruk and Maghrib for the top of the hill; JAKIM has
+  # no zone for it. Hidden: found by location in the app, not in zone lists.
+  - code: MFPNG02
+    country: MY
+    state: Pulau Pinang
+    location: Puncak Bukit Bendera
+    timezone: Asia/Kuala_Lumpur
+    source: Mufti Pulau Pinang
+    hidden: true
+
   - code: PRK01
     country: MY
     state: Perak
