@@ -5,8 +5,11 @@ Add the top of Penang Hill (Bukit Bendera) to Malaysia's zone map.
 Mufti Pulau Pinang's calendar adjusts Syuruk and Maghrib for "Kawasan Puncak
 Bukit Bendera (813 m)" but gives no border. This circle is our estimate: the
 ridge from the upper station past The Habitat to Western Hill and Tiger Hill,
-all about 700 m or higher, and not the middle or lower station. If unsure it's
-better a bit big: at its edge Maghrib is at most 4 minutes late, never early.
+with the buildings above 500 m (where the mufti's general rule for high places
+gives 3 minutes or more), and not the middle or lower station. Better a bit big
+than small: in the lower parts Maghrib is a little late, never early. The 500 m
+contour itself was considered: it runs on for kilometres of forest, and leaves
+out the houses at 400-500 m, who'd then break their fast early.
 
 Usage (needs shapely):
   python3 scripts/patch_my_penang_hill.py data/geojson/MY-osm-geojson-20261229.json 20261230
