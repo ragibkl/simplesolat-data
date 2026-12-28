@@ -24,6 +24,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIMES = os.path.join(ROOT, 'data', 'prayer-times')
 MONTH = re.compile(r'^(\d{4}-\d{2})\.json$')
+# Areas (MY-SWK-MIRI, scripts/build_areas.py): left out until the apps use them,
+# so offline downloads don't grow for nothing.
+AREA = re.compile(r'^[A-Z]{2}-')
 
 
 def build(cc):
@@ -31,7 +34,7 @@ def build(cc):
     months = {}
     for zone in sorted(os.listdir(country_dir)):
         zone_dir = os.path.join(country_dir, zone)
-        if not os.path.isdir(zone_dir):
+        if AREA.match(zone) or not os.path.isdir(zone_dir):
             continue
         for name in os.listdir(zone_dir):
             m = MONTH.match(name)
