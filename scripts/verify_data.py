@@ -348,6 +348,11 @@ def check_zone_structure(countries_filter):
                     or state in NO_SHAPE_OK_STATES.get(cc, set()):
                 continue
             problems.append(f"{cc} zone {code} has no shape (never found by location)")
+        # A code of ours needs the authority's own zone name for the apps.
+        for block in re.split(r'\n(?=  - code: )', text):
+            code = re.match(r'\s*- code: (MF\S+)', block)
+            if code and '\n    official:' not in block:
+                problems.append(f"{cc} zone {code.group(1)} has no `official` label")
         if cc in KNOWN_GAPS:
             if problems:
                 warnings.append(f"{cc}: {len(problems)} known gaps, e.g. {problems[0]}")

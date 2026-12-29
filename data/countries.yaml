@@ -2,6 +2,9 @@ countries:
   - code: MY
     name: Malaysia
     source: JAKIM
+    # The zone codes are the authority's own, so apps can show them. Other
+    # countries' codes are ours.
+    official_codes: true
     geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261230.json
     # Selangor's nine district zones (MFSGR01-09), switched in December 2026
     # ahead of 1 January 2027: until then each district zone carries its

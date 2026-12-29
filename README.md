@@ -34,6 +34,7 @@ countries:
   - code: MY
     name: Malaysia
     source: JAKIM
+    official_codes: true
     geojson: https://simplesolat-data.netlify.app/geojson/MY-adm2-geojson-20261101.json
     mapping: https://simplesolat-data.netlify.app/mappings/MY-adm2-mapping-20261101.json
     shape_property: shapeName
@@ -80,7 +81,7 @@ zones:
 
 Available files: `MY.yaml`, `SG.yaml`, `ID.yaml`, `BN.yaml`, `LK.yaml`, `TR.yaml`, `AE.yaml`, `BA.yaml`, `AL.yaml`
 
-A zone may have its own `source` when its times come from a different authority than the rest of the country (otherwise the country's `source` applies). Today only Selangor's district zones have one:
+A zone may have its own `source` when its times come from a different authority than the rest of the country (otherwise the country's `source` applies). Today only our Malaysian `MF` zones (Selangor, Sarawak, Penang Hill) have one:
 
 ```yaml
   - code: MFSGR03
@@ -89,8 +90,13 @@ A zone may have its own `source` when its times come from a different authority 
     location: Petaling
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 ```
+
+`official` says what to show people for a zone whose code is ours: the authority's own name for the zone and whose times they are, by date. Use the last entry whose `from` has passed (no `from`: always). `zone` is missing when the authority has no zone names of its own there. Zones without `official` have the authority's own code where the country has `official_codes: true` in `countries.yaml` (Malaysia); elsewhere the codes are ours, so show the place and the source only.
 
 `hidden: true` marks a zone that is in the data ahead of a map change: apps shouldn't list it in zone pickers or zone pages yet (the MFSGR zones until the Selangor map switch in December 2026).
 
