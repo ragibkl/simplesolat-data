@@ -259,6 +259,8 @@ zones:
     location: Puncak Bukit Bendera
     timezone: Asia/Kuala_Lumpur
     source: Mufti Pulau Pinang
+    official:
+      - { source: Mufti Pulau Pinang }
     hidden: true
 
   - code: PRK01
@@ -615,6 +617,9 @@ zones:
     location: Hulu Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR02
@@ -623,6 +628,9 @@ zones:
     location: Gombak
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR03
@@ -631,6 +639,9 @@ zones:
     location: Petaling
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR04
@@ -639,6 +650,9 @@ zones:
     location: Hulu Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR05
@@ -647,6 +661,9 @@ zones:
     location: Sepang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR01, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR06
@@ -655,6 +672,9 @@ zones:
     location: Sabak Bernam
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR02, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR07
@@ -663,6 +683,9 @@ zones:
     location: Kuala Selangor
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR02, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR08
@@ -671,6 +694,9 @@ zones:
     location: Klang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR03, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: MFSGR09
@@ -679,6 +705,9 @@ zones:
     location: Kuala Langat
     timezone: Asia/Kuala_Lumpur
     source: Mufti Selangor
+    official:
+      - { from: "2026-01-01", zone: SGR03, source: JAKIM }
+      - { from: "2027-01-01", source: Mufti Selangor }
     hidden: true
 
   - code: TRG01
@@ -749,6 +778,9 @@ zones:
     location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2026-01-01", zone: SWK01, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 1, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK01B
@@ -757,6 +789,9 @@ zones:
     location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2026-01-01", zone: SWK02, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 1, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK02
@@ -766,6 +801,9 @@ zones:
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
     area_dhuha_after_syuruk: 28
+    official:
+      - { from: "2026-01-01", zone: SWK01, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 2, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK04
@@ -774,6 +812,9 @@ zones:
     location: Belaga, Sungai Asap, Long Murum, Long Busang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2026-01-01", zone: SWK03, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 4, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK05
@@ -783,6 +824,9 @@ zones:
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
     area_dhuha_after_syuruk: 28
+    official:
+      - { from: "2026-01-01", zone: SWK02, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 5, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK07
@@ -791,6 +835,9 @@ zones:
     location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2026-01-01", zone: SWK04, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 7, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK07B
@@ -799,6 +846,9 @@ zones:
     location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2026-01-01", zone: SWK03, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 7, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK12
@@ -808,6 +858,9 @@ zones:
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
     area_dhuha_after_syuruk: 28
+    official:
+      - { from: "2026-01-01", zone: SWK07, source: JAKIM }
+      - { from: "2027-01-01", zone: Zon 12, source: Mufti Sarawak }
     hidden: true
 
   # The mufti's other zones have a JAKIM zone's times. Only the areas
@@ -820,6 +873,8 @@ zones:
     location: Lawas, Limbang
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 3, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK06
@@ -828,6 +883,8 @@ zones:
     location: Bintulu, Sebauh, Tatau
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 6, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK08
@@ -836,6 +893,8 @@ zones:
     location: Sibu, Mukah, Dalat, Igan, Kanowit, Selangau
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 8, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK09
@@ -844,6 +903,8 @@ zones:
     location: Sarikei, Matu, Daro, Meradong, Julau, Pakan, Tanjung Manis
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 9, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK10
@@ -852,6 +913,8 @@ zones:
     location: Sri Aman, Betong, Saratok, Kabong, Pusa, Lubok Antu, Lingga, Pantu
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 10, source: Mufti Sarawak }
     hidden: true
 
   - code: MFSWK11
@@ -860,4 +923,6 @@ zones:
     location: Samarahan, Serian, Simunjan, Asajaya, Sebuyau, Maludam, Gedong, Tebedu
     timezone: Asia/Kuala_Lumpur
     source: Mufti Sarawak
+    official:
+      - { from: "2027-01-01", zone: Zon 11, source: Mufti Sarawak }
     hidden: true
