@@ -45,7 +45,7 @@ KHEU, ACJU, and Diyanet for Albania (`fetch_diyanet.py <year> AL`) are fetched m
 
 ### EQuran (Indonesia)
 - **Script:** `scripts/fetch_equran.py`
-- **API:** POST `https://equran.id/api/v2/shalat`
+- **API:** GET `https://equran.id/api/v2/shalat?provinsi=&kabkota=&bulan=&tahun=` (POST ends 31 January 2027)
 - Per zone per month, parallel (10 workers, no rate limiting observed)
 - Request body: `{"provinsi": zone.state, "kabkota": zone.location, "bulan": month, "tahun": year}`
 - Returns 404 for unavailable data — 3 zone/months filled manually from KEMENAG
