@@ -10,8 +10,7 @@ The table:
   exactly one area
 - every zone named exists, and has no gaps between months
 - every area has, on every published day, exactly the times the apps show
-  there now (through countries.yaml's mapping), apart from Dhuha where the
-  apps show another authority's (listed). Until the apps use the areas.
+  there now (through countries.yaml's mapping). Until the apps use the areas.
 
 With --base (pull requests):
 - no ID that exists there has disappeared or moved to another shape
@@ -31,10 +30,6 @@ from build_areas import ROOT, Zones, area_months, load_areas
 from verify_data import country_map_files, parse_zone_codes
 
 PRAYERS = ['imsak', 'fajr', 'syuruk', 'dhuha', 'dhuhr', 'asr', 'maghrib', 'isha']
-
-
-def without_dhuha(entries):
-    return [{k: v for k, v in e.items() if k != 'dhuha'} for e in entries]
 
 
 def check_table(cc, areas):
@@ -63,7 +58,6 @@ def check_table(cc, areas):
     mapping = json.load(open(mapping_path))
     zones = Zones(cc)
     days = 0
-    own_dhuha = set()
     for a in areas:
         unknown = [z for _, z in a['zones'] if z not in known]
         if unknown:
@@ -74,15 +68,10 @@ def check_table(cc, areas):
         built = area_months(a, zones)
         for month in sorted(zones.months(now) | set(built)):
             want, got = zones.read(now, month), built.get(month)
-            if want and got and want != got and without_dhuha(want) == without_dhuha(got) \
-                    and any(z != now for _, z in a['zones']):
-                own_dhuha.add(a['id'])
-            elif want != got:
+            if want != got:
                 what = 'missing' if got is None else 'new' if want is None else 'different'
                 problems.append(f"{a['id']} {month}: {what}, the apps show {now}")
             days += len(want or [])
-    if own_dhuha:
-        print(f'      {cc}: Dhuha is the authority\'s own, not what the apps show, in {len(own_dhuha)} areas')
     return problems, days
 
 

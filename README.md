@@ -42,7 +42,7 @@ countries:
 
 The `shape_property` field tells consumers which geojson property to use as the mapping key (`shapeName` for most countries, `shapeID` for Turkey due to duplicate district names).
 
-A country may also have `maps`: the map in force on each date, each entry applying from its `from` date until the next. Use it when you look up zones for a given date (the simplesolat API does). `geojson` and `mapping` stay the map apps use today, which can switch to a new map a little before its `from` date. For Malaysia, `maps` has JAKIM's own zones only (API v2 follows JAKIM): Selangor's districts become `SGR01`-`09` on 2027-01-01 and Sarawak keeps JAKIM's 9 zones, while `mapping` has Mufti Sarawak's 12.
+A country may also have `maps`: the map in force on each date, each entry applying from its `from` date until the next. Use it when you look up zones for a given date (the simplesolat API does). `geojson` and `mapping` stay the map apps use today, which can switch to a new map a little before its `from` date. For Malaysia, `maps` has JAKIM's own zones only (API v2 follows JAKIM): on 2027-01-01 Selangor's districts become `SGR01`-`09` and Sarawak gets 12 zones, `SWK01`-`12`.
 
 ```yaml
     maps:
@@ -81,7 +81,7 @@ zones:
 
 Available files: `MY.yaml`, `SG.yaml`, `ID.yaml`, `BN.yaml`, `LK.yaml`, `TR.yaml`, `AE.yaml`, `BA.yaml`, `AL.yaml`
 
-A zone may have its own `source` when its times come from a different authority than the rest of the country (otherwise the country's `source` applies). Today only our Malaysian `MF` zones (Selangor, Sarawak, Penang Hill) have one:
+A zone may have its own `source` when its times come from a different authority than the rest of the country (otherwise the country's `source` applies). Today only our Malaysian `MF` zones have one:
 
 ```yaml
   - code: MFSGR03
@@ -101,6 +101,17 @@ A zone may have its own `source` when its times come from a different authority 
 `hidden: true` marks a zone that is in the data ahead of a map change: apps shouldn't list it in zone pickers or zone pages yet (the MFSGR zones until the Selangor map switch in December 2026).
 
 Zone codes follow the authority. Authorities redraw their zones from time to time (JAKIM moved Rompin from PHG02 into the new PHG07 in 2025), and the maps follow them, so look the zone up from the location again rather than storing it once. Codes we create ourselves (like `MFSGR`) are never reused for another place.
+
+`files` says where a zone's times are when it isn't the folder with its own code, by date (the last entry whose `from` has passed; before the first one, its own folder):
+
+```yaml
+  - code: SWK05
+    files:
+      - { from: "2027-01-01", zone: MFSWK05 }
+      - { from: "2028-01-01", zone: SWK05 }
+```
+
+JAKIM gave `SWK01`-`09` to other places from 2027 (`SWK05` was Sarikei, and is Miri). Apps with an older map still read `SWK05/2027-01.json` for Sarikei, so those files keep the old zones' times, and the new `SWK05`'s are in `MFSWK05`. **If you read the files directly by zone code, follow `files`**, or you get another place's times.
 
 ### Prayer times
 
@@ -220,11 +231,11 @@ Maps geojson shape property to zone code and state. Derived from zone files via 
 
 **Note on Sabah (MY):** When JAKIM's e-Solat hasn't published a Sabah month yet, `scripts/fetch_muftisabah.py` fills it from the Sabah mufti's yearly poster (Takwim Waktu Solat 1448H, one per zone; their zones are JAKIM's SBH01–09 and they name JAKIM's Panel Pakar Falak as the source). The poster's merged cells are read by their borders; every day JAKIM has already published must match (1448H: 14,248 of 14,256 times identical, 8 off by 1 minute at the edge of a merged cell). Only whole months without a file are written, and they're listed in `sources/provisional.json`, so `fetch_jakim.py` replaces them as soon as JAKIM publishes. 1448H covers 17 Jun 2026 – 5 Jun 2027, so it fills January–May 2027. Their days carry `"provisional": true`; JAKIM's days don't.
 
-**Note on Selangor (MY):** From 1 January 2027 **Jabatan Mufti Negeri Selangor** publishes one timetable per district (9 districts) instead of three zones. JAKIM's e-Solat has no 2027 data for Selangor and no district codes yet, so `scripts/fetch_muftiselangor.py` reads the mufti's district PDFs (`sources/muftiselangor/sources.yaml`) into zones `MFSGR01`–`09` (`source: Mufti Selangor`; Dhuha is 25 minutes after syuruk, from the note on every page). For 2026 each district zone is a copy of the JAKIM zone it belonged to (the mufti's own 2026 tables match JAKIM's SGR01–03: 3 differences of 1 minute in 7,665 times). The map keeps SGR01–03 until it switches to the district zones in December 2026. If JAKIM publishes Selangor 2027 with its own codes, the map moves to those.
+**Note on Selangor (MY):** From 1 January 2027 **Jabatan Mufti Negeri Selangor** publishes one timetable per district (9 districts) instead of three zones. JAKIM published them later, as `SGR01`–`09` with the same times. Before that, `scripts/fetch_muftiselangor.py` read the mufti's district PDFs (`sources/muftiselangor/sources.yaml`) into zones `MFSGR01`–`09` (`source: Mufti Selangor`; Dhuha is 25 minutes after syuruk, from the note on every page). For 2026 each district zone is a copy of the JAKIM zone it belonged to (the mufti's own 2026 tables match JAKIM's SGR01–03: 3 differences of 1 minute in 7,665 times). The apps' map has the `MFSGR` zones in December 2026 and moves to JAKIM's `SGR01`–`09` in January 2027; `maps` and the areas have `SGR01`–`09` from 2027.
 
 **Note on Penang Hill (MY):** **Mufti Pulau Pinang** adjusts two times for the top of Bukit Bendera (813 m): Syuruk 4 minutes earlier and Maghrib 4 minutes later than the rest of Penang. JAKIM has no zone for it, so the apps' map has `MFPNG02` (`PNG01` with those adjustments, `scripts/derive_penang_hill.py`); `maps` and API v2 don't. The mufti gives no border, so the 1.7 km circle around the ridge is our best effort (`scripts/patch_my_penang_hill.py`). It covers the buildings above 500 m that OpenStreetMap has there: the mufti's general rule for high places is 3 minutes at 500–800 m and 4 at 800–1,000 m ([Kosmo, 22 February 2026](https://www.kosmo.com.my/2026/02/22/video-buka-puasa-lewat-3-minit-di-aras-80-ke-atas-menara-merdeka-118/)). Lower down in the circle, Maghrib is 1–2 minutes later than that rule, never earlier.
 
-**Note on Sarawak (MY):** From 1 January 2027 **Jabatan Mufti Sarawak** has 12 zones instead of 9. JAKIM's e-Solat still has the 9 old zones for 2027 (checked 26 December 2026). Eight of the new zones have exactly a JAKIM zone's times and stay on it. Zone 5 (Miri, Marudi) is `SWK02` or 1 minute later: `MFSWK05` has the mufti's times with `SWK02`'s Dhuha. Zones 1, 4 and 7 (Bario and Ba'kelalan; Belaga; Kapit, Song and Bukit Mabong) are read from the mufti's PDFs by `scripts/fetch_muftisarawak.py` into `MFSWK01`, `04` and `07` (`source: Mufti Sarawak`; Dhuha is 28 minutes after syuruk, the mufti's figure in Irsyad JMS20251010-001, as the timetables don't have it). The mufti defines the zones by lists of places; the only map is a simplified drawing on poster 058/2026. So zones follow administrative borders, and the drawing is used only where a zone splits a district without one: Bario and Ba'kelalan, Merapok, Long Busang (`scripts/patch_my_sarawak.py`). Those borders can be several km off. Their 2026 months are copies of the JAKIM zones the places were in; Bario and Bukit Mabong came from different ones than the rest of zones 1 and 7, so the apps' map has them as `MFSWK01B` and `MFSWK07B` until January (same times as `01` and `07` from 2027), and Merapok outside JAKIM's Zon Khas as `MFSWK02` (copies of `SWK01` until January, then of `SWK09`, so with Dhuha), and Kota Padawan town as `MFSWK12` (`SWK07`, then `SWK08`). The apps' map has the new zones; `maps` (and so API v2) stays on JAKIM's 9. If JAKIM publishes the new zones, both move to those.
+**Note on Sarawak (MY):** From 1 January 2027 Sarawak has 12 zones instead of 9 (**Jabatan Mufti Sarawak**). JAKIM's e-Solat has had them since the end of December 2026 as `SWK01`-`12`, with the mufti's numbers, reusing `SWK01`-`09` for other places. All 12 have exactly the times of the mufti's own PDFs, every day of 2027 (`scripts/fetch_muftisarawak.py` checks this), and we use JAKIM's, Dhuha included (22-26 minutes after syuruk; the mufti's timetables have none). The times are in `MFSWK01`-`12`, codes that are never reused; `files` (above) points `SWK01`-`12` to them. The mufti defines the zones by lists of places; the only map is a simplified drawing on poster 058/2026. So zones follow administrative borders, and the drawing is used only where a zone splits a district without one: Bario and Ba'kelalan, Merapok, Long Busang (`scripts/patch_my_sarawak.py`). Those borders can be several km off. The 2026 months of `MFSWK01`-`12` are copies of the JAKIM zones the places were in; Bario and Bukit Mabong came from different ones than the rest of zones 1 and 7, so the apps' map had them as `MFSWK01B` and `MFSWK07B` in December 2026.
 
 **Note on SA (Saudi Arabia):** The authority is **KACST**, which publishes the official **Umm al-Qura** calendar ([ummulqura.org.sa](https://www.ummulqura.org.sa)). It lists 173 official cities and governorates with coordinates (`sources/ummulqura/cities.json`) and its API computes the times for a point, so `scripts/fetch_ummulqura.py` asks it only for those official points (zones `SA{id}`, whole years ahead). The map splits the country by nearest official city (`scripts/patch_sa_zones.py`, geoBoundaries SAU ADM0, ODbL). KACST publishes no separate imsak (the fast starts at fajr): imsak = fajr.
 
@@ -238,7 +249,7 @@ Maps geojson shape property to zone code and state. Derived from zone files via 
 
 JAKIM's zone codes change meaning (`SGR02` is Kuala Selangor in 2026 and Gombak in 2027), so each shape on the apps' map also has a permanent ID, such as `MY-SWK-MIRI`. `data/areas/MY.yaml` lists them, and which zone's timetable each follows from which date. **An ID is never changed or reused.** When a district moves to another zone, only the table changes; when a district is split, the new part gets a new ID.
 
-`scripts/build_areas.py` writes `prayer-times/MY/<ID>/<YYYY-MM>.json` at deploy, in the same format as a zone's files. From 2027 every Sarawak area follows Mufti Sarawak's own zones (`MFSWK01`-`12`), so its times are all his, Dhuha included (28 minutes after syuruk); in most of Sarawak the apps still show JAKIM's Dhuha, 2-5 minutes earlier. The apps don't use the areas yet, and the whole-country files don't include them. `scripts/check_areas.py` checks that the IDs are permanent and that every area has the times the apps show there (apart from Dhuha); on pull requests it lists the areas whose times change, from when, and by how much.
+`scripts/build_areas.py` writes `prayer-times/MY/<ID>/<YYYY-MM>.json` at deploy, in the same format as a zone's files. From 2027 every area follows a JAKIM zone, except the top of Penang Hill (`MFPNG02`). Sarawak's are listed as `MFSWK01`-`12`, where JAKIM's `SWK01`-`12` times are. The apps don't use the areas yet, and the whole-country files don't include them. `scripts/check_areas.py` checks that the IDs are permanent and that every area has the times the apps show there; on pull requests it lists the areas whose times change, from when, and by how much.
 
 ## Inclusion criteria
 

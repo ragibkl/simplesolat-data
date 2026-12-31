@@ -20,6 +20,8 @@ jobs:
         with:
           python-version: '3.12'
 
+      - run: pip install pyyaml
+
       - name: Fetch prayer times
         run: |
           python3 scripts/fetch_jakim.py

@@ -201,15 +201,15 @@ areas:
   - { id: MY-SWK-TELANG-USAN, name: Telang Usan, state: Sarawak, shape: Telang Usan, zones: { 2026-01-01: SWK02, 2027-01-01: MFSWK05 } }
 
   # Selangor
-  - { id: MY-SGR-GOMBAK, name: Gombak, state: Selangor, shape: Gombak, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR02 } }
-  - { id: MY-SGR-HULU-LANGAT, name: Hulu Langat, state: Selangor, shape: Ulu Langat, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR04 } }
-  - { id: MY-SGR-HULU-SELANGOR, name: Hulu Selangor, state: Selangor, shape: Ulu Selangor, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR01 } }
-  - { id: MY-SGR-KLANG, name: Klang, state: Selangor, shape: Klang, zones: { 2026-01-01: SGR03, 2027-01-01: MFSGR08 } }
-  - { id: MY-SGR-KUALA-LANGAT, name: Kuala Langat, state: Selangor, shape: Kuala Langat, zones: { 2026-01-01: SGR03, 2027-01-01: MFSGR09 } }
-  - { id: MY-SGR-KUALA-SELANGOR, name: Kuala Selangor, state: Selangor, shape: Kuala Selangor, zones: { 2026-01-01: SGR02, 2027-01-01: MFSGR07 } }
-  - { id: MY-SGR-PETALING, name: Petaling, state: Selangor, shape: Petaling, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR03 } }
-  - { id: MY-SGR-SABAK-BERNAM, name: Sabak Bernam, state: Selangor, shape: Sabak Bernam, zones: { 2026-01-01: SGR02, 2027-01-01: MFSGR06 } }
-  - { id: MY-SGR-SEPANG, name: Sepang, state: Selangor, shape: Sepang, zones: { 2026-01-01: SGR01, 2027-01-01: MFSGR05 } }
+  - { id: MY-SGR-GOMBAK, name: Gombak, state: Selangor, shape: Gombak, zones: { 2026-01-01: SGR01, 2027-01-01: SGR02 } }
+  - { id: MY-SGR-HULU-LANGAT, name: Hulu Langat, state: Selangor, shape: Ulu Langat, zones: { 2026-01-01: SGR01, 2027-01-01: SGR04 } }
+  - { id: MY-SGR-HULU-SELANGOR, name: Hulu Selangor, state: Selangor, shape: Ulu Selangor, zones: { 2026-01-01: SGR01, 2027-01-01: SGR01 } }
+  - { id: MY-SGR-KLANG, name: Klang, state: Selangor, shape: Klang, zones: { 2026-01-01: SGR03, 2027-01-01: SGR08 } }
+  - { id: MY-SGR-KUALA-LANGAT, name: Kuala Langat, state: Selangor, shape: Kuala Langat, zones: { 2026-01-01: SGR03, 2027-01-01: SGR09 } }
+  - { id: MY-SGR-KUALA-SELANGOR, name: Kuala Selangor, state: Selangor, shape: Kuala Selangor, zones: { 2026-01-01: SGR02, 2027-01-01: SGR07 } }
+  - { id: MY-SGR-PETALING, name: Petaling, state: Selangor, shape: Petaling, zones: { 2026-01-01: SGR01, 2027-01-01: SGR03 } }
+  - { id: MY-SGR-SABAK-BERNAM, name: Sabak Bernam, state: Selangor, shape: Sabak Bernam, zones: { 2026-01-01: SGR02, 2027-01-01: SGR06 } }
+  - { id: MY-SGR-SEPANG, name: Sepang, state: Selangor, shape: Sepang, zones: { 2026-01-01: SGR01, 2027-01-01: SGR05 } }
 
   # Terengganu
   - { id: MY-TRG-BESUT, name: Besut, state: Terengganu, shape: Besut, zones: { 2026-01-01: TRG02 } }

@@ -7,9 +7,7 @@ Build each area's month files from the area table and the zones' files:
 
 An area's file has the same format as a zone's, with each day taken from the
 zone the table names for that date. A month is written only when every one of
-its days has a source. Where a zone's files have another authority's Dhuha,
-`area_dhuha_after_syuruk` in data/zones/<CC>.yaml gives its own, in minutes: an
-area's times are all from the authority it names.
+its days has a source.
 
 Generated at deploy time, not committed: the zones' files are the source, so
 the two can't drift. Run it before build_country_files.py (which leaves the
@@ -50,9 +48,6 @@ class Zones:
     def __init__(self, cc, root=ROOT):
         self.dir = os.path.join(root, 'data', 'prayer-times', cc)
         self.cache = {}
-        with open(os.path.join(root, 'data', 'zones', f'{cc}.yaml')) as f:
-            self.own_dhuha = {z['code']: z['area_dhuha_after_syuruk'] for z in yaml.safe_load(f)['zones']
-                              if 'area_dhuha_after_syuruk' in z}
 
     def months(self, zone):
         folder = os.path.join(self.dir, zone)
@@ -66,14 +61,6 @@ class Zones:
             path = os.path.join(self.dir, zone, f'{month}.json')
             self.cache[key] = json.load(open(path)) if os.path.exists(path) else None
         return self.cache[key]
-
-
-def with_own_dhuha(entry, minutes):
-    if minutes is None:
-        return entry
-    h, m = map(int, entry['syuruk'].split(':'))
-    total = h * 60 + m + minutes
-    return {**entry, 'dhuha': f'{total // 60:02d}:{total % 60:02d}'}
 
 
 def area_months(area, zones):
@@ -92,8 +79,7 @@ def area_months(area, zones):
             if data is None:
                 complete = False
                 break
-            entries += [with_own_dhuha(e, zones.own_dhuha.get(zone))
-                        for e in data if start <= e['date'] < end]
+            entries += [e for e in data if start <= e['date'] < end]
         if complete and entries:
             result[month] = entries
     return result

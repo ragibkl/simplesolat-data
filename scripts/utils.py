@@ -24,3 +24,11 @@ def month_complete(path, year, month, require_field=None):
         return len(data) >= expected_days
     except (json.JSONDecodeError, IOError):
         return False
+
+
+def file_zone(zone, month):
+    """The folder with a zone's times for a month ("YYYY-MM"). `files` in
+    data/zones/<CC>.yaml moves it from a date, where the authority reused a
+    code but the old files must stay for apps with an older map."""
+    moved = [f for f in zone.get("files", []) if str(f["from"])[:7] <= month]
+    return max(moved, key=lambda f: str(f["from"]))["zone"] if moved else zone["code"]
