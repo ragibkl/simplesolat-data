@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: '3.12'
 
+      - run: pip install pyyaml
+
       - name: Compare with e-Solat
         id: check
         run: |

@@ -1,0 +1,68 @@
+# JAKIM's own zones from 1 January 2027, for `maps` in countries.yaml (API v2):
+# the apps' map with JAKIM's codes. Selangor on SGR01-09, one per district,
+# Sarawak on the 12 zones SWK01-12. JAKIM has no zone for Penang Hill.
+base: mappings/MY-osm-mapping-20270103.json
+out: mappings/MY-osm-mapping-20270105.json
+set:
+  Gombak: SGR02
+  Ulu Langat: SGR04
+  Ulu Selangor: SGR01
+  Klang: SGR08
+  Kuala Langat: SGR09
+  Kuala Selangor: SGR07
+  Petaling: SGR03
+  Sabak Bernam: SGR06
+  Sepang: SGR05
+  Asajaya: SWK11
+  "Ba'kelalan": SWK01
+  Bario: SWK01
+  Bau: SWK12
+  Belaga: SWK04
+  Beluru: SWK05
+  Betong: SWK10
+  Bintulu: SWK06
+  Bukit Mabong: SWK07
+  Dalat: SWK08
+  Daro: SWK09
+  Gedong: SWK11
+  Igan: SWK08
+  Julau: SWK09
+  Kabong: SWK10
+  Zon Khas Kampung Patarikan: SWK02
+  Kanowit: SWK08
+  Kapit: SWK07
+  Kota Padawan: SWK12
+  Kuching: SWK12
+  Lawas: SWK03
+  Limbang: SWK03
+  Lingga: SWK10
+  Long Busang: SWK04
+  Lubok Antu: SWK10
+  Lundu: SWK12
+  Maludam: SWK11
+  Marudi: SWK05
+  Matu: SWK09
+  Maradong: SWK09
+  Merapok: SWK02
+  Miri: SWK05
+  Mukah: SWK08
+  Pakan: SWK09
+  Pantu: SWK10
+  Pusa: SWK10
+  Samarahan: SWK11
+  Saratok: SWK10
+  Sarikei: SWK09
+  Sebauh: SWK06
+  Sebuyau: SWK11
+  Selangau: SWK08
+  Serian: SWK11
+  Sibu: SWK08
+  Simunjan: SWK11
+  Song: SWK07
+  Sri Aman: SWK10
+  Subis: SWK05
+  Tanjung Manis: SWK09
+  Tatau: SWK06
+  Tebedu: SWK11
+  Telang Usan: SWK05
+  Zon Khas Bukit Bendera: PNG01

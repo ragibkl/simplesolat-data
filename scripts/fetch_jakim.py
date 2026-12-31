@@ -3,7 +3,9 @@
 Fetch JAKIM (Malaysia) prayer times from e-solat.gov.my.
 
 Fetches per zone per year, splits into monthly files.
-1s throttle between requests. Writes to data/prayer-times/MY/{zone}/{year}-{month}.json.
+1s throttle between requests. Writes to data/prayer-times/MY/{zone}/{year}-{month}.json,
+or to the folder that `files` in data/zones/MY.yaml names for the month
+(SWK01-12 in 2027: MFSWK01-12).
 
 Usage: python3 scripts/fetch_jakim.py [year]
   Default: current year and next year
@@ -17,11 +19,13 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from utils import month_complete  # noqa: E402
+from utils import file_zone, month_complete  # noqa: E402
 from collections import defaultdict
 from datetime import datetime
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
+
+import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API_URL = "https://www.e-solat.gov.my/index.php"
@@ -50,6 +54,13 @@ def parse_zones():
             elif re.match(r'\s+source:\s+\S', line) and zones:
                 zones.pop()
     return zones
+
+
+def folders():
+    """zone code, month ("YYYY-MM") -> the folder with its files."""
+    with open(os.path.join(ROOT, "data", "zones", "MY.yaml")) as f:
+        zones = {z["code"]: z for z in yaml.safe_load(f)["zones"]}
+    return lambda code, month: file_zone(zones[code], month)
 
 
 def parse_jakim_date(date_str):
@@ -138,6 +149,12 @@ def main():
         with open(PROVISIONAL) as f:
             provisional = json.load(f)
 
+    folder = folders()
+
+    def month_path(zone_code, year, month):
+        name = f"{year}-{month}"
+        return os.path.join(ROOT, "data", "prayer-times", "MY", folder(zone_code, name), f"{name}.json")
+
     def is_final(path, year, month, zone_code):
         return (f"MY/{zone_code}/{year}-{month}" not in provisional
                 and month_complete(path, str(year), month, require_field="dhuha"))
@@ -149,9 +166,8 @@ def main():
     for year in years:
         for zone_code in zones:
             # Check if all 12 months already exist with full data
-            out_dir = os.path.join(ROOT, "data", "prayer-times", "MY", zone_code)
             all_complete = all(
-                is_final(os.path.join(out_dir, f"{year}-{m:02d}.json"), year, f"{m:02d}", zone_code)
+                is_final(month_path(zone_code, year, f"{m:02d}"), year, f"{m:02d}", zone_code)
                 for m in range(1, 13)
             )
             if all_complete:
@@ -187,7 +203,7 @@ def main():
 
             # Write per-month files
             for month in sorted(by_month.keys()):
-                out_path = os.path.join(out_dir, f"{year}-{month}.json")
+                out_path = month_path(zone_code, year, month)
                 if is_final(out_path, year, month, zone_code):
                     total_skipped += 1
                     continue
@@ -207,7 +223,7 @@ def main():
                             print(f"  WARNING: {zone_code} {pt['date']}: times not in order")
                             break
 
-                os.makedirs(out_dir, exist_ok=True)
+                os.makedirs(os.path.dirname(out_path), exist_ok=True)
                 with open(out_path, 'w') as f:
                     json.dump(prayer_times, f, indent=2)
                     f.write('\n')

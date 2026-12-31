@@ -423,6 +423,18 @@ zones:
     state: Sarawak
     location: Limbang, Lawas, Sundar, Trusan
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Bario, Ba'kelalan
+    files:
+      - { from: "2027-01-01", zone: MFSWK01 }
+      - { from: "2028-01-01", zone: SWK01 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK01, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK03, source: JAKIM }
     shapes:
       - Lawas
       - Limbang
@@ -432,6 +444,14 @@ zones:
     state: Sarawak
     location: Miri, Niah, Bekenu, Sibuti, Marudi
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Merapok
+    files:
+      - { from: "2027-01-01", zone: MFSWK02 }
+      - { from: "2028-01-01", zone: SWK02 }
     shapes:
       - Beluru
       - Marudi
@@ -444,6 +464,18 @@ zones:
     state: Sarawak
     location: Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Lawas, Limbang
+    files:
+      - { from: "2027-01-01", zone: MFSWK03 }
+      - { from: "2028-01-01", zone: SWK03 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK03, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK06, source: JAKIM }
     shapes:
       - Belaga
       - Bintulu
@@ -456,6 +488,18 @@ zones:
     state: Sarawak
     location: Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Belaga, Sungai Asap, Long Murum, Long Busang
+    files:
+      - { from: "2027-01-01", zone: MFSWK04 }
+      - { from: "2028-01-01", zone: SWK04 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK04, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK08, source: JAKIM }
     shapes:
       - Dalat
       - Kanowit
@@ -470,6 +514,18 @@ zones:
     state: Sarawak
     location: Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
+    files:
+      - { from: "2027-01-01", zone: MFSWK05 }
+      - { from: "2028-01-01", zone: SWK05 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK05, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK09, source: JAKIM }
     shapes:
       - Daro
       - Julau
@@ -484,6 +540,18 @@ zones:
     state: Sarawak
     location: Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Bintulu, Sebauh, Tatau
+    files:
+      - { from: "2027-01-01", zone: MFSWK06 }
+      - { from: "2028-01-01", zone: SWK06 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK06, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK10, source: JAKIM }
     shapes:
       - Betong
       - Kabong
@@ -497,6 +565,18 @@ zones:
     state: Sarawak
     location: Serian, Simunjan, Samarahan, Sebuyau, Meludam
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Bukit Mabong, Nanga Merit, Kapit, Song
+    files:
+      - { from: "2027-01-01", zone: MFSWK07 }
+      - { from: "2028-01-01", zone: SWK07 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK07, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK11, source: JAKIM }
     shapes:
       - Asajaya
       - Samarahan
@@ -509,6 +589,18 @@ zones:
     state: Sarawak
     location: Kuching, Bau, Lundu, Sematan
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Sibu, Mukah, Dalat, Igan, Kanowit, Selangau
+    files:
+      - { from: "2027-01-01", zone: MFSWK08 }
+      - { from: "2028-01-01", zone: SWK08 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK08, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK12, source: JAKIM }
     shapes:
       - Bau
       - Kuching
@@ -519,8 +611,53 @@ zones:
     state: Sarawak
     location: Kampung Patarikan (Zon Khas)
     timezone: Asia/Kuala_Lumpur
+    # JAKIM reused the code for another place from 2027. The files under it keep
+    # the old meaning, for apps with an older map; `files` has the new one's.
+    renamed:
+      - from: "2027-01-01"
+        location: Sarikei, Matu, Daro, Meradong, Julau, Pakan, Tanjung Manis
+    files:
+      - { from: "2027-01-01", zone: MFSWK09 }
+      - { from: "2028-01-01", zone: SWK09 }
+    # For those apps: what the zone with these times is called.
+    official:
+      - { from: "2026-01-01", zone: SWK09, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK02, source: JAKIM }
     shapes:
       - Zon Khas Kampung Patarikan
+
+  - code: SWK10
+    country: MY
+    state: Sarawak
+    location: Sri Aman, Betong, Saratok, Kabong, Pusa, Lubok Antu, Lingga, Pantu
+    timezone: Asia/Kuala_Lumpur
+    # New from 2027.
+    files:
+      - { from: "2027-01-01", zone: MFSWK10 }
+      - { from: "2028-01-01", zone: SWK10 }
+    hidden: true
+
+  - code: SWK11
+    country: MY
+    state: Sarawak
+    location: Samarahan, Serian, Simunjan, Asajaya, Sebuyau, Maludam, Gedong, Tebedu
+    timezone: Asia/Kuala_Lumpur
+    # New from 2027.
+    files:
+      - { from: "2027-01-01", zone: MFSWK11 }
+      - { from: "2028-01-01", zone: SWK11 }
+    hidden: true
+
+  - code: SWK12
+    country: MY
+    state: Sarawak
+    location: Kuching, Bau, Lundu, Sematan, Kota Padawan
+    timezone: Asia/Kuala_Lumpur
+    # New from 2027.
+    files:
+      - { from: "2027-01-01", zone: MFSWK12 }
+      - { from: "2028-01-01", zone: SWK12 }
+    hidden: true
 
   - code: SGR01
     country: MY
@@ -763,24 +900,23 @@ zones:
     shapes:
       - Labuan
 
-  # Sarawak's 2027 zones that JAKIM doesn't have yet (Jabatan Mufti Sarawak's
-  # zones 1, 4 and 7; sources/muftisarawak). The mufti's other zones have the
-  # same times as a JAKIM zone. Their 2026 months are copies of the JAKIM zone
-  # the places were in; 01B and 07B are the parts of zones 1 and 7 that came
-  # from a different one, with the same times as 01 and 07 from 2027. Move the
-  # apps' map to 01 and 07 in January. Hidden from zone lists until then.
-  # area_dhuha_after_syuruk: the zone's files have JAKIM's Dhuha, so the apps
-  # show no change; build_areas.py gives the areas the mufti's instead.
+  # Sarawak's 12 zones from 2027, under codes that are never reused: JAKIM's
+  # SWK01-12 with the same number (the zones are Jabatan Mufti Sarawak's).
+  # JAKIM reused SWK01-09, so apps, which cache the map and the times
+  # separately, can't use those codes safely. Their 2026 months are copies of
+  # the JAKIM zone the places were in; 01B and 07B are the parts of zones 1 and
+  # 7 that came from a different one (on the apps' map in December 2026 only).
+  # Hidden from zone lists, which have JAKIM's codes.
 
   - code: MFSWK01
     country: MY
     state: Sarawak
     location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK01, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 1, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK01, source: JAKIM }
     hidden: true
 
   - code: MFSWK01B
@@ -788,10 +924,10 @@ zones:
     state: Sarawak
     location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK02, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 1, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK01, source: JAKIM }
     hidden: true
 
   - code: MFSWK02
@@ -799,11 +935,10 @@ zones:
     state: Sarawak
     location: Merapok
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
-    area_dhuha_after_syuruk: 28
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK01, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 2, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK02, source: JAKIM }
     hidden: true
 
   - code: MFSWK04
@@ -811,10 +946,10 @@ zones:
     state: Sarawak
     location: Belaga, Sungai Asap, Long Murum, Long Busang
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK03, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 4, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK04, source: JAKIM }
     hidden: true
 
   - code: MFSWK05
@@ -822,11 +957,10 @@ zones:
     state: Sarawak
     location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
-    area_dhuha_after_syuruk: 28
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK02, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 5, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK05, source: JAKIM }
     hidden: true
 
   - code: MFSWK07
@@ -834,10 +968,10 @@ zones:
     state: Sarawak
     location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK04, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 7, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK07, source: JAKIM }
     hidden: true
 
   - code: MFSWK07B
@@ -845,36 +979,32 @@ zones:
     state: Sarawak
     location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK03, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 7, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK07, source: JAKIM }
     hidden: true
 
   - code: MFSWK12
     country: MY
     state: Sarawak
-    location: Kota Padawan
+    location: Kuching, Bau, Lundu, Sematan, Kota Padawan
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
-    area_dhuha_after_syuruk: 28
+    source: JAKIM
     official:
       - { from: "2026-01-01", zone: SWK07, source: JAKIM }
-      - { from: "2027-01-01", zone: Zon 12, source: Mufti Sarawak }
+      - { from: "2027-01-01", zone: SWK12, source: JAKIM }
     hidden: true
-
-  # The mufti's other zones have a JAKIM zone's times. Only the areas
-  # (data/areas/MY.yaml) use these, so that everything they show is the
-  # mufti's; the apps' map stays on the JAKIM zones. From 2027 only.
 
   - code: MFSWK03
     country: MY
     state: Sarawak
     location: Lawas, Limbang
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 3, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK01, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK03, source: JAKIM }
     hidden: true
 
   - code: MFSWK06
@@ -882,9 +1012,10 @@ zones:
     state: Sarawak
     location: Bintulu, Sebauh, Tatau
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 6, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK03, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK06, source: JAKIM }
     hidden: true
 
   - code: MFSWK08
@@ -892,9 +1023,10 @@ zones:
     state: Sarawak
     location: Sibu, Mukah, Dalat, Igan, Kanowit, Selangau
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 8, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK04, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK08, source: JAKIM }
     hidden: true
 
   - code: MFSWK09
@@ -902,9 +1034,10 @@ zones:
     state: Sarawak
     location: Sarikei, Matu, Daro, Meradong, Julau, Pakan, Tanjung Manis
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 9, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK05, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK09, source: JAKIM }
     hidden: true
 
   - code: MFSWK10
@@ -912,9 +1045,10 @@ zones:
     state: Sarawak
     location: Sri Aman, Betong, Saratok, Kabong, Pusa, Lubok Antu, Lingga, Pantu
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 10, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK06, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK10, source: JAKIM }
     hidden: true
 
   - code: MFSWK11
@@ -922,7 +1056,8 @@ zones:
     state: Sarawak
     location: Samarahan, Serian, Simunjan, Asajaya, Sebuyau, Maludam, Gedong, Tebedu
     timezone: Asia/Kuala_Lumpur
-    source: Mufti Sarawak
+    source: JAKIM
     official:
-      - { from: "2027-01-01", zone: Zon 11, source: Mufti Sarawak }
+      - { from: "2026-01-01", zone: SWK07, source: JAKIM }
+      - { from: "2027-01-01", zone: SWK11, source: JAKIM }
     hidden: true

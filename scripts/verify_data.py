@@ -54,6 +54,26 @@ def parse_zone_codes(path):
     return zones
 
 
+def file_folders(path):
+    """zone code, month -> the folder with its files (`files` in the zone), or
+    None for a month before a zone that has no files of its own."""
+    text = open(os.path.join(ROOT, path)).read()
+    if '\n    files:' not in text:
+        return lambda code, month: code
+    import yaml
+    from utils import file_zone
+    zones = {z['code']: z for z in yaml.safe_load(text)['zones']}
+    times = os.path.join(ROOT, 'data', 'prayer-times', os.path.basename(path)[:-5])
+
+    def folder(code, month):
+        found = file_zone(zones[code], month)
+        if found == code and 'files' in zones[code] and month < str(zones[code]['files'][0]['from']) \
+                and not os.path.isdir(os.path.join(times, code)):
+            return None
+        return found
+    return folder
+
+
 def check_collisions(country_files):
     """Check for zone code collisions across all countries."""
     all_codes = []
@@ -91,8 +111,12 @@ def check_next_month(country_files, countries_filter):
         if countries_filter and cc not in countries_filter:
             continue
         zones = parse_zone_codes(zones_file)
+        folder = file_folders(zones_file)
         for zone in zones:
-            path = os.path.join(ROOT, "data", "prayer-times", cc, zone, f"{year}-{month}.json")
+            source = folder(zone, f"{year}-{month}")
+            if source is None:
+                continue
+            path = os.path.join(ROOT, "data", "prayer-times", cc, source, f"{year}-{month}.json")
             if os.path.exists(path):
                 ok += 1
             else:
@@ -108,9 +132,13 @@ def check_year_data(country_files, year, countries_filter):
         if countries_filter and cc not in countries_filter:
             continue
         zones = parse_zone_codes(zones_file)
+        folder = file_folders(zones_file)
         for zone in zones:
             for m in range(1, 13):
-                path = os.path.join(ROOT, "data", "prayer-times", cc, zone, f"{year}-{m:02d}.json")
+                source = folder(zone, f"{year}-{m:02d}")
+                if source is None:
+                    continue
+                path = os.path.join(ROOT, "data", "prayer-times", cc, source, f"{year}-{m:02d}.json")
                 if os.path.exists(path):
                     ok += 1
                 else:
@@ -302,13 +330,12 @@ NO_SHAPE_OK = {
     'TR': {'TR9676': "Konya's city districts have their own zones"},
     'BA': {'BA104': 'Žepa, a village in Rogatica'},
     'OM': {'OM49': 'Seeq: same point as OM18 Aljabel Alakhdhar'},
-    # JAKIM's Selangor zones: replaced on the apps' map by the Mufti Selangor
-    # districts (MFSGR01-09) in December 2026; JAKIM still publishes them.
-    # (SGR04-09: JAKIM's 2027 district zones, on the API's 2027 map; the apps
-    # move to them in January.)
-    # (SWK02: Mufti Sarawak's zone 5, MFSWK05, has replaced it.)
-    'MY': {'SWK02': 'replaced by MFSWK05'}
-          | {f'MFSWK{i:02d}': 'only the areas use it' for i in (3, 6, 8, 9, 10, 11)} | {f'SGR{i:02d}': 'not on the apps\' map yet (MFSGR districts until January)' for i in range(1, 10)},
+    # JAKIM's 2027 zones for Selangor and Sarawak are on the API's 2027 map; the
+    # apps' map moves on 1 January. Some MFSWK zones are only used by the areas
+    # until then.
+    'MY': {f'SGR{i:02d}': "not on the apps' map yet" for i in range(1, 10)}
+          | {f'SWK{i:02d}': "not on the apps' map yet" for i in (2, 10, 11, 12)}
+          | {f'MFSWK{i:02d}': 'only the areas use it' for i in (3, 6, 8, 9, 10, 11)},
     # Awqaf areas with no published location (oil fields, a border-guard
     # post, small villages and valleys): places there take the nearest area.
     'AE': {z: 'location not published' for z in (

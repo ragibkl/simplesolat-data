@@ -31,7 +31,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fetch_jakim import (  # noqa: E402
-    PROVISIONAL, ROOT, fetch_zone_year, fix_pm, parse_jakim_date, parse_time, parse_zones,
+    PROVISIONAL, ROOT, fetch_zone_year, fix_pm, folders, parse_jakim_date, parse_time, parse_zones,
 )
 
 KEPT = os.path.join(ROOT, "sources", "jakim", "kept_differences.json")
@@ -56,7 +56,7 @@ def fetch(zone, year, tries=3):
             time.sleep(10 * attempt)
 
 
-def compare(zone, records, provisional, today):
+def compare(zone, records, provisional, today, folder):
     """[(date, field, ours, e-Solat's)] from today on."""
     months, diffs = {}, []
     for r in records:
@@ -65,7 +65,7 @@ def compare(zone, records, provisional, today):
             continue
         month = date[:7]
         if month not in months:
-            path = os.path.join(ROOT, "data", "prayer-times", "MY", zone, f"{month}.json")
+            path = os.path.join(ROOT, "data", "prayer-times", "MY", folder(zone, month), f"{month}.json")
             rows = [] if f"MY/{zone}/{month}" in provisional else load(path, [])
             months[month] = {row["date"]: row for row in rows}
         ours = months[month].get(date)
@@ -98,6 +98,7 @@ def main():
         sys.exit("Usage: check_jakim_times.py [--keep ZONE [ZONE ...]]")
     keep = args[1:]
     zones = parse_zones()
+    folder = folders()
     unknown = sorted(set(keep) - set(zones))
     if unknown:
         sys.exit(f"Not JAKIM zones: {', '.join(unknown)}")
@@ -115,7 +116,7 @@ def main():
                 if records:  # None: year not published yet
                     compared += 1
                     with contextlib.redirect_stdout(sys.stderr):  # fix_pm warnings
-                        diffs += compare(zone, records, provisional, today.isoformat())
+                        diffs += compare(zone, records, provisional, today.isoformat(), folder)
             except Exception as e:
                 failed.append(f"{zone}/{year}")
                 print(f"{zone}/{year}: {e}", file=sys.stderr)

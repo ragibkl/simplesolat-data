@@ -1,30 +1,25 @@
 # Jabatan Mufti Sarawak: prayer timetables per zone.
 # Source page: https://muftinegeri.sarawak.gov.my/web/subpage/webpage_view/206
 # From 2027 Sarawak has 12 zones instead of 9 (Fatwa Committee 6 May 2026,
-# Majlis Islam Sarawak 22 September 2026). JAKIM's e-Solat still has the 9 old
-# zones for 2027 (checked 2026-12-26), so the new ones come from the mufti.
-#
-# On the apps' map, only the zones whose times JAKIM doesn't have are the
-# mufti's. The others are the same as a JAKIM zone, all 365 days of 2027:
-#   zone 2 = SWK09, 3 = SWK01, 6 = SWK03, 8 = SWK04, 9 = SWK05, 10 = SWK06,
-#   11 = SWK07, 12 = SWK08
-# and stay on it there (which also keeps JAKIM's Dhuha, 23-26 minutes after
-# syuruk). The areas (API v3) follow the mufti's own zones everywhere, with his
-# Dhuha.
-# Zone 5 is SWK02 plus 0-1 minute (1 minute later on about a third of the days,
-# Maghrib in Ramadan too), so it's MFSWK05: the mufti's times, with SWK02's
-# Dhuha (dhuha_from).
-# Dhuha isn't in the timetables. The mufti's Irsyad on it (JMS20251010-001) says
-# it starts "setelah terbit matahari kadar segalah (lebih kurang 28 minit selepas
-# waktu syuruk)". Decided 2026-12-28; can be revised.
-# https://muftinegeri.sarawak.gov.my/web/subpage/irsyad_details/&rid=K2JTUURjcTJsbXlrT1dkRUFnVVNRQT09OjrvLKbt19FqCRz2-MQfq0Tc
-dhuha_after_syuruk: 28
+# Majlis Islam Sarawak 22 September 2026). JAKIM's e-Solat has had them since the
+# end of December 2026, as SWK01-12 with the same numbers and times. The times
+# now come from JAKIM (scripts/fetch_jakim.py), with JAKIM's Dhuha (22-26 minutes
+# after syuruk); the mufti's timetables have no Dhuha. They're kept here to
+# check JAKIM's against (scripts/fetch_muftisarawak.py).
 
 pdfs:
   - year: "2027"
     zone: MFSWK01
     number: 1
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=aUZWaFVYM1g5UnRaRDUxMCtTdVQyUT09OjrnbKJ8BT7rZELASWIx6KAY
+  - year: "2027"
+    zone: MFSWK02
+    number: 2
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VUxzSnNVUlFoZWQ1MDZ3Mnk2Q0hXZz09OjrzykhjowYAVmUqDohdXRWl
+  - year: "2027"
+    zone: MFSWK03
+    number: 3
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WVBVU00yV1dIR0JyeCtidmREd1V1Zz09OjowxSWg0UmKGrauvhSqfTQf
   - year: "2027"
     zone: MFSWK04
     number: 4
@@ -33,30 +28,14 @@ pdfs:
     zone: MFSWK05
     number: 5
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=NlhEQUpMcGpkRXAyWndQS01ScHgvdz09OjoO3mCp0Lgh7Q1StNjc5HZk
-    dhuha_from: SWK02
-  - year: "2027"
-    zone: MFSWK07
-    number: 7
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
-  # The same tables again, for the part of the zone that came from another JAKIM
-  # zone (see legacy below).
-  - year: "2027"
-    zone: MFSWK01B
-    number: 1
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=aUZWaFVYM1g5UnRaRDUxMCtTdVQyUT09OjrnbKJ8BT7rZELASWIx6KAY
-  - year: "2027"
-    zone: MFSWK07B
-    number: 7
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
-  # The same as a JAKIM zone: only the areas (data/areas/MY.yaml) use these.
-  - year: "2027"
-    zone: MFSWK03
-    number: 3
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WVBVU00yV1dIR0JyeCtidmREd1V1Zz09OjowxSWg0UmKGrauvhSqfTQf
   - year: "2027"
     zone: MFSWK06
     number: 6
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WWkrLzJ3VitLd1ZHNTlUNjlwbW9TUT09OjootsJ1POlfsROVmTklwDwV
+  - year: "2027"
+    zone: MFSWK07
+    number: 7
+    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=TDl0b3lPSFZOTkZnY051a2VCeE9yQT09OjpwACI_KvbsQNBf46OWwFhY
   - year: "2027"
     zone: MFSWK08
     number: 8
@@ -73,63 +52,36 @@ pdfs:
     zone: MFSWK11
     number: 11
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VjB4VXBOUEV0YmJIb1d5ZkRCZWZjdz09OjprWO8AyP4bfxy265rpH1p7
-
-# Checked against the JAKIM zone when the script runs.
-same_as_jakim:
   - year: "2027"
-    zone: SWK09
-    number: 2
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VUxzSnNVUlFoZWQ1MDZ3Mnk2Q0hXZz09OjrzykhjowYAVmUqDohdXRWl
-  - year: "2027"
-    zone: SWK01
-    number: 3
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WVBVU00yV1dIR0JyeCtidmREd1V1Zz09OjowxSWg0UmKGrauvhSqfTQf
-  - year: "2027"
-    zone: SWK03
-    number: 6
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=WWkrLzJ3VitLd1ZHNTlUNjlwbW9TUT09OjootsJ1POlfsROVmTklwDwV
-  - year: "2027"
-    zone: SWK04
-    number: 8
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=NjdpeXExRXVBZzJRRk42M0U1YVJzQT09Ojq5SuYnEKqDk_DOVzQbDNBw
-  - year: "2027"
-    zone: SWK05
-    number: 9
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=MHdjV0luN3VUV2p2SktWN09Wb1JXdz09OjrotuYtgLA9x5S2pvzpCclh
-  - year: "2027"
-    zone: SWK06
-    number: 10
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VmNmWEVVRUlFWmxUZGhoODk2c3hLdz09OjoASvwtFTW0DtbmxhpiOs2F
-  - year: "2027"
-    zone: SWK07
-    number: 11
-    url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=VjB4VXBOUEV0YmJIb1d5ZkRCZWZjdz09OjprWO8AyP4bfxy265rpH1p7
-  - year: "2027"
-    zone: SWK08
+    zone: MFSWK12
     number: 12
     url: https://muftinegeri.sarawak.gov.my/web/attachment/show/?docid=KzEwd0txTzBXWmgzWDVJWURyYjZxUT09OjpMGcXTKNp0lp93A0tTZdCo
 
-# Before 2027 a zone takes the times of the JAKIM zone its places were in, so
-# the apps' map can switch early without changing anyone's times before
-# 1 January. Zones 1 and 7 join places from two JAKIM zones, so on the apps'
-# map each is in two parts until then, with the same times from 2027:
+# Before 2027 a zone has the times of the JAKIM zone its places were in, so the
+# apps' map can switch at any time without changing anyone's times before 1
+# January. Zones 1 and 7 join places from two JAKIM zones, so on the apps' map
+# each was in two parts in December 2026, with the same times from 2027:
 #   MFSWK01 Ba'kelalan, MFSWK01B Bario; MFSWK07 Kapit and Song, MFSWK07B Bukit
 #   Mabong.
-# MFSWK12 is Kota Padawan town, in Samarahan district (SWK07) but listed in
-# zone 12 (SWK08).
-# MFSWK02 is Merapok outside JAKIM's Zon Khas: SWK01's times (2-3 minutes later)
-# until the end of 2026, SWK09's from 2027. Igan and Maludam need nothing like
-# this: JAKIM already lists them in SWK04 and SWK07.
+# MFSWK12's 2026 is Kota Padawan's, in Samarahan district (SWK07); Kuching, Bau
+# and Lundu (SWK08) are on it from January 2027. MFSWK02's is Merapok's outside
+# JAKIM's Zon Khas (SWK01).
 legacy:
   "2026":
     MFSWK01: SWK01
     MFSWK01B: SWK02
+    MFSWK02: SWK01
+    MFSWK03: SWK01
     MFSWK04: SWK03
+    MFSWK05: SWK02
+    MFSWK06: SWK03
     MFSWK07: SWK04
     MFSWK07B: SWK03
-    MFSWK02: SWK01
-    MFSWK05: SWK02
+    MFSWK08: SWK04
+    MFSWK09: SWK05
+    MFSWK10: SWK06
+    MFSWK11: SWK07
     MFSWK12: SWK07
   "2027":
-    MFSWK02: SWK09
-    MFSWK12: SWK08
+    MFSWK01B: MFSWK01
+    MFSWK07B: MFSWK07
