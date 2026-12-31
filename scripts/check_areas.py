@@ -9,8 +9,9 @@ The table:
 - IDs are well formed and unique, and every shape on the apps' map has
   exactly one area
 - every zone named exists, and has no gaps between months
-- every area has, on every published day, exactly the times the apps show
-  there now (through countries.yaml's mapping). Until the apps use the areas.
+- every area has, on every published day from this month on, exactly the
+  times the apps show there now (through countries.yaml's mapping). Until the
+  apps use the areas.
 
 With --base (pull requests):
 - no ID that exists there has disappeared or moved to another shape
@@ -25,10 +26,14 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from build_areas import ROOT, Zones, area_months, load_areas
 from verify_data import country_map_files, parse_zone_codes
 
+# Malaysian time: the apps' map changes there at midnight, not in UTC.
+THIS_MONTH = datetime.now(ZoneInfo('Asia/Kuala_Lumpur')).strftime('%Y-%m')
 PRAYERS = ['imsak', 'fajr', 'syuruk', 'dhuha', 'dhuhr', 'asr', 'maghrib', 'isha']
 
 
@@ -67,6 +72,9 @@ def check_table(cc, areas):
         now = mapping[a['shape']]['zone']
         built = area_months(a, zones)
         for month in sorted(zones.months(now) | set(built)):
+            # The apps' map is for now; it was another one in past months.
+            if month < THIS_MONTH:
+                continue
             want, got = zones.read(now, month), built.get(month)
             if want != got:
                 what = 'missing' if got is None else 'new' if want is None else 'different'

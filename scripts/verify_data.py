@@ -330,12 +330,12 @@ NO_SHAPE_OK = {
     'TR': {'TR9676': "Konya's city districts have their own zones"},
     'BA': {'BA104': 'Žepa, a village in Rogatica'},
     'OM': {'OM49': 'Seeq: same point as OM18 Aljabel Alakhdhar'},
-    # JAKIM's 2027 zones for Selangor and Sarawak are on the API's 2027 map; the
-    # apps' map moves on 1 January. Some MFSWK zones are only used by the areas
-    # until then.
-    'MY': {f'SGR{i:02d}': "not on the apps' map yet" for i in range(1, 10)}
-          | {f'SWK{i:02d}': "not on the apps' map yet" for i in (2, 10, 11, 12)}
-          | {f'MFSWK{i:02d}': 'only the areas use it' for i in (3, 6, 8, 9, 10, 11)},
+    # SWK01-12: on the API's map; the apps' map has them as MFSWK01-12, codes
+    # that are never reused. The other MF zones here were on the apps' map in
+    # December 2026 only.
+    'MY': {f'SWK{i:02d}': 'MFSWK on the apps\' map' for i in range(1, 13)}
+          | {'MFSWK01B': 'joined to MFSWK01', 'MFSWK07B': 'joined to MFSWK07'}
+          | {f'MFSGR{i:02d}': "JAKIM's SGR01-09 have its times" for i in range(1, 10)},
     # Awqaf areas with no published location (oil fields, a border-guard
     # post, small villages and valleys): places there take the nearest area.
     'AE': {z: 'location not published' for z in (

@@ -5,13 +5,12 @@ countries:
     # The zone codes are the authority's own, so apps can show them. Other
     # countries' codes are ours.
     official_codes: true
-    geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20261230.json
-    # Selangor's nine district zones (MFSGR01-09), switched in December 2026
-    # ahead of 1 January 2027: until then each district zone carries its
-    # former JAKIM zone's 2026 times, so nothing changes before the new year.
-    # Sarawak's 2027 zones (MFSWK01, 02, 04, 05, 07, 12 and the parts 01B, 07B) the same way.
+    geojson: https://simplesolat-data.netlify.app/geojson/MY-osm-geojson-20270101.json
+    # From 1 January 2027: Selangor on SGR01-09, one per district. Sarawak on
+    # its 12 zones as MFSWK01-12, which have the times of JAKIM's SWK01-12:
+    # JAKIM reused SWK01-09, and phones may still have the old ones' times.
     # MFPNG02: the top of Penang Hill.
-    mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270103.json
+    mapping: https://simplesolat-data.netlify.app/mappings/MY-osm-mapping-20270104.json
     shape_property: shapeName
     # The map in force on each date, for consumers that pick by date (the API).
     # geojson/mapping above are what apps use. Each entry applies from its

@@ -1,0 +1,68 @@
+# The apps' map from 1 January 2027: Selangor's districts from our copies
+# (MFSGR01-09) to JAKIM's SGR01-09, which have the same 2027 times, and all of
+# Sarawak on its 12 zones, as MFSWK01-12: JAKIM's SWK01-12 times under codes
+# that are never reused (phones may still have the old SWK01-09's).
+base: mappings/MY-osm-mapping-20270103.json
+out: mappings/MY-osm-mapping-20270104.json
+set:
+  Ulu Selangor: SGR01
+  Gombak: SGR02
+  Petaling: SGR03
+  Ulu Langat: SGR04
+  Sepang: SGR05
+  Sabak Bernam: SGR06
+  Kuala Selangor: SGR07
+  Klang: SGR08
+  Kuala Langat: SGR09
+  "Ba'kelalan": MFSWK01
+  Bario: MFSWK01
+  Merapok: MFSWK02
+  Zon Khas Kampung Patarikan: MFSWK02
+  Lawas: MFSWK03
+  Limbang: MFSWK03
+  Belaga: MFSWK04
+  Long Busang: MFSWK04
+  Beluru: MFSWK05
+  Marudi: MFSWK05
+  Miri: MFSWK05
+  Subis: MFSWK05
+  Telang Usan: MFSWK05
+  Bintulu: MFSWK06
+  Sebauh: MFSWK06
+  Tatau: MFSWK06
+  Bukit Mabong: MFSWK07
+  Kapit: MFSWK07
+  Song: MFSWK07
+  Dalat: MFSWK08
+  Igan: MFSWK08
+  Kanowit: MFSWK08
+  Mukah: MFSWK08
+  Selangau: MFSWK08
+  Sibu: MFSWK08
+  Daro: MFSWK09
+  Julau: MFSWK09
+  Maradong: MFSWK09
+  Matu: MFSWK09
+  Pakan: MFSWK09
+  Sarikei: MFSWK09
+  Tanjung Manis: MFSWK09
+  Betong: MFSWK10
+  Kabong: MFSWK10
+  Lingga: MFSWK10
+  Lubok Antu: MFSWK10
+  Pantu: MFSWK10
+  Pusa: MFSWK10
+  Saratok: MFSWK10
+  Sri Aman: MFSWK10
+  Asajaya: MFSWK11
+  Gedong: MFSWK11
+  Maludam: MFSWK11
+  Samarahan: MFSWK11
+  Sebuyau: MFSWK11
+  Serian: MFSWK11
+  Simunjan: MFSWK11
+  Tebedu: MFSWK11
+  Bau: MFSWK12
+  Kota Padawan: MFSWK12
+  Kuching: MFSWK12
+  Lundu: MFSWK12

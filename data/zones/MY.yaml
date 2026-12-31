@@ -421,11 +421,13 @@ zones:
   - code: SWK01
     country: MY
     state: Sarawak
-    location: Limbang, Lawas, Sundar, Trusan
+    location: Bario, Ba'kelalan
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Limbang, Lawas, Sundar, Trusan
       - from: "2027-01-01"
         location: Bario, Ba'kelalan
     files:
@@ -442,11 +444,13 @@ zones:
   - code: SWK02
     country: MY
     state: Sarawak
-    location: Miri, Niah, Bekenu, Sibuti, Marudi
+    location: Merapok
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Miri, Niah, Bekenu, Sibuti, Marudi
       - from: "2027-01-01"
         location: Merapok
     files:
@@ -462,11 +466,13 @@ zones:
   - code: SWK03
     country: MY
     state: Sarawak
-    location: Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu
+    location: Lawas, Limbang
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Pandan, Belaga, Suai, Tatau, Sebauh, Bintulu
       - from: "2027-01-01"
         location: Lawas, Limbang
     files:
@@ -486,11 +492,13 @@ zones:
   - code: SWK04
     country: MY
     state: Sarawak
-    location: Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit
+    location: Belaga, Sungai Asap, Long Murum, Long Busang
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Sibu, Mukah, Dalat, Song, Igan, Oya, Balingian, Kanowit, Kapit
       - from: "2027-01-01"
         location: Belaga, Sungai Asap, Long Murum, Long Busang
     files:
@@ -512,11 +520,13 @@ zones:
   - code: SWK05
     country: MY
     state: Sarawak
-    location: Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai
+    location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Sarikei, Matu, Julau, Rajang, Daro, Bintangor, Belawai
       - from: "2027-01-01"
         location: Miri, Bekenu, Sibuti, Marudi, Mulu, Subis, Beluru, Tinjar, Telang Usan, Long Lama, Long Bedian, Niah, Suai
     files:
@@ -538,11 +548,13 @@ zones:
   - code: SWK06
     country: MY
     state: Sarawak
-    location: Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok
+    location: Bintulu, Sebauh, Tatau
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Lubok Antu, Sri Aman, Roban, Debak, Kabong, Lingga, Engkelili, Betong, Spaoh, Pusa, Saratok
       - from: "2027-01-01"
         location: Bintulu, Sebauh, Tatau
     files:
@@ -563,11 +575,13 @@ zones:
   - code: SWK07
     country: MY
     state: Sarawak
-    location: Serian, Simunjan, Samarahan, Sebuyau, Meludam
+    location: Bukit Mabong, Nanga Merit, Kapit, Song
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Serian, Simunjan, Samarahan, Sebuyau, Meludam
       - from: "2027-01-01"
         location: Bukit Mabong, Nanga Merit, Kapit, Song
     files:
@@ -587,11 +601,13 @@ zones:
   - code: SWK08
     country: MY
     state: Sarawak
-    location: Kuching, Bau, Lundu, Sematan
+    location: Sibu, Mukah, Dalat, Igan, Kanowit, Selangau
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Kuching, Bau, Lundu, Sematan
       - from: "2027-01-01"
         location: Sibu, Mukah, Dalat, Igan, Kanowit, Selangau
     files:
@@ -609,11 +625,13 @@ zones:
   - code: SWK09
     country: MY
     state: Sarawak
-    location: Kampung Patarikan (Zon Khas)
+    location: Sarikei, Matu, Daro, Meradong, Julau, Pakan, Tanjung Manis
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code for another place from 2027. The files under it keep
     # the old meaning, for apps with an older map; `files` has the new one's.
     renamed:
+      - from: "2000-01-01"
+        location: Kampung Patarikan (Zon Khas)
       - from: "2027-01-01"
         location: Sarikei, Matu, Daro, Meradong, Julau, Pakan, Tanjung Manis
     files:
@@ -635,7 +653,6 @@ zones:
     files:
       - { from: "2027-01-01", zone: MFSWK10 }
       - { from: "2028-01-01", zone: SWK10 }
-    hidden: true
 
   - code: SWK11
     country: MY
@@ -646,7 +663,6 @@ zones:
     files:
       - { from: "2027-01-01", zone: MFSWK11 }
       - { from: "2028-01-01", zone: SWK11 }
-    hidden: true
 
   - code: SWK12
     country: MY
@@ -657,15 +673,16 @@ zones:
     files:
       - { from: "2027-01-01", zone: MFSWK12 }
       - { from: "2028-01-01", zone: SWK12 }
-    hidden: true
 
   - code: SGR01
     country: MY
     state: Selangor
-    location: Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, S.Alam
+    location: Hulu Selangor
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code: from 2027 it's one district.
     renamed:
+      - from: "2000-01-01"
+        location: Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, S.Alam
       - from: "2027-01-01"
         location: Hulu Selangor
     shapes:
@@ -678,10 +695,12 @@ zones:
   - code: SGR02
     country: MY
     state: Selangor
-    location: Kuala Selangor, Sabak Bernam
+    location: Gombak
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code: from 2027 it's one district.
     renamed:
+      - from: "2000-01-01"
+        location: Kuala Selangor, Sabak Bernam
       - from: "2027-01-01"
         location: Gombak
     shapes:
@@ -691,10 +710,12 @@ zones:
   - code: SGR03
     country: MY
     state: Selangor
-    location: Klang, Kuala Langat
+    location: Petaling
     timezone: Asia/Kuala_Lumpur
     # JAKIM reused the code: from 2027 it's one district.
     renamed:
+      - from: "2000-01-01"
+        location: Klang, Kuala Langat
       - from: "2027-01-01"
         location: Petaling
     shapes:
@@ -743,9 +764,9 @@ zones:
     timezone: Asia/Kuala_Lumpur
 
   # Selangor's district timetables from 2027 (Jabatan Mufti Negeri Selangor,
-  # sources/muftiselangor). On the apps' map since December 2026 (their 2026
-  # months are copies of the JAKIM zone each district belonged to) until the
-  # apps move to JAKIM's SGR01-09 in January, which have the same times.
+  # sources/muftiselangor). On the apps' map in December 2026 only (their
+  # 2026 months are copies of the JAKIM zone each district belonged to); since
+  # then it has JAKIM's SGR01-09, which have the same times.
   # `hidden`: left out of zone lists (API, zone pages); still served by code.
 
   - code: MFSGR01
